@@ -1,12 +1,52 @@
 # Quant Dashboard · Local Market Monitoring Board
 
-[简体中文](README.md) | **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
-A stock market dashboard that runs on your own computer. Open it in a browser to view market data, sentiment, national team holdings, macro indicators, small-cap anomalies, factor checkups, backtest results, and even write Python strategies for backtesting right in the page.
+**A stock market dashboard that runs on your own computer.** Open it in a browser to view market data, sentiment, national team holdings, macro indicators, small-cap anomalies, factor checkups, backtest results, and even write Python strategies for backtesting right in the page.
 
 All data is stored in local files. No account registration and no cloud service required.
 
 > This project is for personal learning and research only. It is not investment advice.
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [What It Can Do](#what-it-can-do)
+- [Pages](#pages)
+- [Getting Started](#getting-started)
+- [Where the Data Comes From](#where-the-data-comes-from)
+- [Factor Checkup](#factor-checkup)
+- [Quant Backtest](#quant-backtest)
+- [Strategy Backtest (JoinQuant-style)](#strategy-backtest-joinquant-style)
+- [Demo Portfolio](#demo-portfolio)
+- [FAQ](#faq)
+- [Project Structure](#project-structure)
+- [Tech Stack](#tech-stack)
+- [Privacy](#privacy)
+- [Disclaimer](#disclaimer)
 
 ## Screenshots
 

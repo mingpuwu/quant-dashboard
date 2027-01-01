@@ -1,12 +1,50 @@
 # डेटा डैशबोर्ड · स्थानीय क्वांट मॉनिटरिंग बोर्ड
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | **हिन्दी** | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <b>हिन्दी</b> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 अपने कंप्यूटर पर चलने वाला शेयर बाज़ार डेटा डैशबोर्ड। ब्राउज़र खोलकर कोटेशन, बाज़ार का मूड, "नेशनल टीम" की होल्डिंग, मैक्रो डेटा, स्मॉल-कैप मूवमेंट, फ़ैक्टर चेकअप, बैकटेस्ट परिणाम आदि देखें। आप वेब पेज पर सीधे Python रणनीति लिखकर बैकटेस्ट भी कर सकते हैं।
 
 सारा डेटा स्थानीय फ़ाइलों में सेव होता है। किसी अकाउंट या क्लाउड सेवा की ज़रूरत नहीं है।
 
 > यह प्रोजेक्ट केवल व्यक्तिगत सीखने और शोध के लिए है, निवेश सलाह नहीं है।
+
+## विषय-सूची
+
+- [इंटरफ़ेस की झलक](#इंटरफ़ेस-की-झलक)
+- [विशेषताएँ](#विशेषताएँ)
+- [पेज सूची](#पेज-सूची)
+- [त्वरित शुरुआत](#त्वरित-शुरुआत)
+- [डेटा सिंक](#डेटा-सिंक)
+- [फ़ैक्टर चेकअप](#फ़ैक्टर-चेकअप)
+- [क्वांट बैकटेस्ट](#क्वांट-बैकटेस्ट)
+- [रणनीति बैकटेस्ट (JoinQuant शैली)](#रणनीति-बैकटेस्ट-joinquant-शैली)
+- [डेमो पोर्टफ़ोलियो](#डेमो-पोर्टफ़ोलियो)
+- [सामान्य प्रश्न](#सामान्य-प्रश्न)
+- [तकनीक और गोपनीयता](#तकनीक-और-गोपनीयता)
+- [अस्वीकरण](#अस्वीकरण)
 
 ## इंटरफ़ेस की झलक
 

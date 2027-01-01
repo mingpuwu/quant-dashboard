@@ -1,12 +1,52 @@
 # 数据看板 · 本地量化监控大屏
 
-**简体中文** | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <b>简体中文</b> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
-一个运行在自己电脑上的股票数据看板。打开浏览器，就能看到行情、市场情绪、国家队持仓、宏观数据、小盘异动、因子体检、策略回测等内容，还可以在网页里直接写 Python 策略做回测。
+**一个运行在自己电脑上的股票数据看板**：打开浏览器，就能看到行情、市场情绪、国家队持仓、宏观数据、小盘异动、因子体检、策略回测等内容，还可以在网页里直接写 Python 策略做回测。
 
 所有数据都保存在本地文件里，不需要注册账号，也不依赖云服务。
 
 > 本项目仅用于个人学习、研究，不构成任何投资建议。
+
+## 目录
+
+- [界面预览](#界面预览)
+- [它能做什么](#它能做什么)
+- [页面一览](#页面一览)
+- [怎么跑起来](#怎么跑起来)
+- [数据从哪里来](#数据从哪里来)
+- [因子体检](#因子体检)
+- [量化回测](#量化回测)
+- [策略回测（类聚宽）](#策略回测类聚宽)
+- [持仓 demo](#持仓-demo)
+- [常见问题](#常见问题)
+- [目录结构](#目录结构)
+- [技术栈](#技术栈)
+- [隐私说明](#隐私说明)
+- [免责声明](#免责声明)
 
 ## 界面预览
 

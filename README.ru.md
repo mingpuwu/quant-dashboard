@@ -1,12 +1,50 @@
 # Панель данных · Локальная панель количественного мониторинга
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | **Русский** | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <b>Русский</b> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 Панель данных фондового рынка, работающая на вашем компьютере. Откройте браузер, чтобы смотреть котировки, настроения рынка, позиции «национальной команды», макроданные, аномалии малых акций, проверку факторов, результаты бэктестов и многое другое. Стратегии на Python можно писать прямо на странице и сразу запускать бэктест.
 
 Все данные хранятся в локальных файлах. Регистрация и облачные сервисы не нужны.
 
 > Проект предназначен только для личного обучения и исследований и не является инвестиционной рекомендацией.
+
+## Содержание
+
+- [Скриншоты](#скриншоты)
+- [Возможности](#возможности)
+- [Страницы](#страницы)
+- [Быстрый старт](#быстрый-старт)
+- [Синхронизация данных](#синхронизация-данных)
+- [Проверка факторов](#проверка-факторов)
+- [Количественный бэктест](#количественный-бэктест)
+- [Бэктест стратегий (в стиле JoinQuant)](#бэктест-стратегий-в-стиле-joinquant)
+- [Демо-портфель](#демо-портфель)
+- [Частые вопросы](#частые-вопросы)
+- [Технологии и конфиденциальность](#технологии-и-конфиденциальность)
+- [Отказ от ответственности](#отказ-от-ответственности)
 
 ## Скриншоты
 

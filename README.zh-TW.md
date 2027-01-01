@@ -1,12 +1,50 @@
 # 數據看板 · 本地量化監控大屏
 
-[简体中文](README.md) | [English](README.en.md) | **繁體中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 一個運行在自己電腦上的股票數據看板。打開瀏覽器就能查看行情、市場情緒、國家隊持倉、宏觀數據、小盤異動、因子體檢、策略回測等內容，還可以在網頁裡直接編寫 Python 策略進行回測。
 
 所有數據都保存在本地檔案中，不需要註冊帳號，也不依賴雲端服務。
 
 > 本專案僅供個人學習與研究，不構成任何投資建議。
+
+## 目錄
+
+- [介面預覽](#介面預覽)
+- [主要功能](#主要功能)
+- [頁面一覽](#頁面一覽)
+- [快速開始](#快速開始)
+- [數據同步](#數據同步)
+- [因子體檢](#因子體檢)
+- [量化回測](#量化回測)
+- [策略回測（類聚寬）](#策略回測類聚寬)
+- [持倉 demo](#持倉-demo)
+- [常見問題](#常見問題)
+- [技術棧與隱私](#技術棧與隱私)
+- [免責聲明](#免責聲明)
 
 ## 介面預覽
 

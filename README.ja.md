@@ -1,12 +1,50 @@
 # データダッシュボード · ローカル量化モニタリングボード
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | **日本語** | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 自分の PC 上で動く株式データダッシュボードです。ブラウザを開くだけで、相場、市場センチメント、国家隊の保有状況、マクロ指標、小型株の異動、ファクターチェック、バックテスト結果などを確認でき、Web ページ上で Python 戦略を書いてバックテストすることもできます。
 
 データはすべてローカルファイルに保存され、アカウント登録やクラウドサービスは不要です。
 
 > 本プロジェクトは個人の学習・研究用であり、投資助言ではありません。
+
+## 目次
+
+- [画面イメージ](#画面イメージ)
+- [主な機能](#主な機能)
+- [ページ一覧](#ページ一覧)
+- [クイックスタート](#クイックスタート)
+- [データ同期](#データ同期)
+- [ファクターチェック](#ファクターチェック)
+- [量化バックテスト](#量化バックテスト)
+- [戦略バックテスト（JoinQuant 風）](#戦略バックテストjoinquant-風)
+- [デモポートフォリオ](#デモポートフォリオ)
+- [FAQ](#faq)
+- [技術スタックとプライバシー](#技術スタックとプライバシー)
+- [免責事項](#免責事項)
 
 ## 画面イメージ
 

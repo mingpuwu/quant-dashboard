@@ -1,12 +1,50 @@
 # لوحة البيانات · لوحة محلية للمراقبة الكمية
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | **العربية** | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <b>العربية</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 لوحة بيانات لسوق الأسهم تعمل على جهازك الشخصي. افتح المتصفح لعرض الأسعار ومشاعر السوق وحيازات «الفريق الوطني» والبيانات الكلية وتحركات الأسهم الصغيرة وفحص العوامل ونتائج الاختبار الخلفي وغيرها. كما يمكنك كتابة استراتيجيات Python مباشرة داخل الصفحة وإجراء اختبار خلفي لها.
 
 تُحفظ جميع البيانات في ملفات محلية. لا تحتاج إلى تسجيل حساب أو خدمات سحابية.
 
 > هذا المشروع للتعلم والبحث الشخصي فقط، ولا يُعد نصيحة استثمارية.
+
+## المحتويات
+
+- [معاينة الواجهة](#معاينة-الواجهة)
+- [الميزات](#الميزات)
+- [الصفحات](#الصفحات)
+- [البدء السريع](#البدء-السريع)
+- [مزامنة البيانات](#مزامنة-البيانات)
+- [فحص العوامل](#فحص-العوامل)
+- [الاختبار الخلفي الكمي](#الاختبار-الخلفي-الكمي)
+- [اختبار الاستراتيجيات (بنمط JoinQuant)](#اختبار-الاستراتيجيات-بنمط-joinquant)
+- [المحفظة التجريبية](#المحفظة-التجريبية)
+- [الأسئلة الشائعة](#الأسئلة-الشائعة)
+- [التقنية والخصوصية](#التقنية-والخصوصية)
+- [إخلاء المسؤولية](#إخلاء-المسؤولية)
 
 ## معاينة الواجهة
 

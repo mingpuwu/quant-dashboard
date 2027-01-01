@@ -1,12 +1,50 @@
 # 데이터 대시보드 · 로컬 퀀트 모니터링 보드
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | **한국어** | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 내 컴퓨터에서 실행되는 주식 데이터 대시보드입니다. 브라우저만 열면 시세, 시장 심리, 국가대표팀 보유 현황, 거시 지표, 소형주 이상 변동, 팩터 점검, 백테스트 결과 등을 볼 수 있고, 웹페이지에서 직접 Python 전략을 작성해 백테스트할 수도 있습니다.
 
 모든 데이터는 로컬 파일에 저장되며 계정 가입이나 클라우드 서비스가 필요하지 않습니다.
 
 > 이 프로젝트는 개인 학습·연구용이며 투자 권유가 아닙니다.
+
+## 목차
+
+- [화면 미리보기](#화면-미리보기)
+- [주요 기능](#주요-기능)
+- [페이지 목록](#페이지-목록)
+- [빠른 시작](#빠른-시작)
+- [데이터 동기화](#데이터-동기화)
+- [팩터 점검](#팩터-점검)
+- [퀀트 백테스트](#퀀트-백테스트)
+- [전략 백테스트 (JoinQuant 스타일)](#전략-백테스트-joinquant-스타일)
+- [데모 포트폴리오](#데모-포트폴리오)
+- [FAQ](#faq)
+- [기술 스택 및 개인정보](#기술-스택-및-개인정보)
+- [면책 조항](#면책-조항)
 
 ## 화면 미리보기
 

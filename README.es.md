@@ -1,12 +1,50 @@
 # Panel de Datos · Tablero Local de Monitoreo Cuantitativo
 
-[简体中文](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | **Español** | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
+<div align="center">
+  <div>
+    <img alt="Python 3.7+" src="https://img.shields.io/badge/Python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Backend: FastAPI" src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+    <img alt="Frontend: ECharts" src="https://img.shields.io/badge/Frontend-ECharts-E43961?style=flat-square" />
+    <img alt="Local first" src="https://img.shields.io/badge/Local-First-brightgreen?style=flat-square" />
+  </div>
+  <div>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub stars" src="https://img.shields.io/github/stars/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+    <a href="https://github.com/mingpuwu/quant-dashboard">
+      <img alt="GitHub forks" src="https://img.shields.io/github/forks/mingpuwu/quant-dashboard?style=flat-square" />
+    </a>
+  </div>
+  <br>
+  <div>
+    <img src="docs/logo.svg" width="520" alt="Quant Dashboard" />
+  </div>
+  <br>
+  <div>
+    <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.it.md">Italiano</a>
+  </div>
+</div>
 
 Un tablero de datos bursátiles que se ejecuta en tu propio ordenador. Abre el navegador para ver cotizaciones, sentimiento de mercado, posiciones del “equipo nacional”, datos macroeconómicos, anomalías en small caps, chequeo de factores, resultados de backtest y más. También puedes escribir estrategias en Python directamente en la página y hacer backtest.
 
 Todos los datos se guardan en archivos locales. No requiere registro ni servicios en la nube.
 
 > Este proyecto es solo para aprendizaje e investigación personal; no constituye asesoramiento financiero.
+
+## Contenido
+
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Funciones](#funciones)
+- [Páginas](#páginas)
+- [Inicio rápido](#inicio-rápido)
+- [Sincronización de datos](#sincronización-de-datos)
+- [Chequeo de factores](#chequeo-de-factores)
+- [Backtest cuantitativo](#backtest-cuantitativo)
+- [Backtest de estrategias (estilo JoinQuant)](#backtest-de-estrategias-estilo-joinquant)
+- [Portafolio demo](#portafolio-demo)
+- [Preguntas frecuentes](#preguntas-frecuentes)
+- [Tecnología y privacidad](#tecnología-y-privacidad)
+- [Descargo de responsabilidad](#descargo-de-responsabilidad)
 
 ## Capturas de pantalla
 
