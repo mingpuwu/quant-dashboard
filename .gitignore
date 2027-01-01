@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pkl
+.pytest_cache/
+
+# 本地配置与密钥（不要提交）
+backend/ai_config.json
+.env
+
+# 个人运行缓存 / 生成结果
+backend/data/factor_ai_review.json
+backend/data/strategy_runs.json
+
+# 大体积模型权重与可重新生成的研究缓存
+backend/Kronos/
+backend/data/factor_research/
+backend/data/kronos_test_mini.png
+
+# 第三方 vendored 内核（daily_stock_analysis，按 README 单独下载）
+vendor/
+
+# 编辑器 / 系统文件
+.vscode/
+.cursor/
+.idea/
+.DS_Store
+Thumbs.db
+logs/

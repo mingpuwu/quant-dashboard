@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 市场泡沫</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="bb-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" class="active" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>市场泡沫读数 · 沪深300</h1>
+        <p class="st-formula">达利欧六维框架的等权近似 · 各分项用 2017 年以来自身历史分位 · 不是桥水专有公式</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="bb-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <div id="bb-pager" class="bb-pager">
+      <div class="bb-dots" id="bb-dots" aria-label="板块翻页">
+        <button type="button" class="bb-dot active" data-page="0" aria-label="沪深300泡沫读数"></button>
+        <button type="button" class="bb-dot" data-page="1" aria-label="美股泡沫读数"></button>
+      </div>
+
+      <section class="bb-page" aria-label="沪深300泡沫读数">
+        <section class="bb-hero" aria-live="polite">
+          <div>
+            <div class="bb-kicker">综合分位</div>
+            <div class="bb-score" id="bb-score">—</div>
+            <div class="bb-zone" id="bb-zone">—</div>
+          </div>
+          <div class="bb-hero-side">
+            <div class="bb-delta" id="bb-delta">较上日 —</div>
+            <p class="bb-scale">0–20 冷 · 20–40 偏低 · 40–60 中性 · 60–80 偏热 · 80–100 泡沫</p>
+          </div>
+        </section>
+
+        <section class="bb-gauges" id="bb-gauges"></section>
+        <div id="bb-chart" class="bb-chart"></div>
+        <p id="bb-status" class="st-status" hidden></p>
+        <footer class="st-foot">
+          <p id="bb-note"></p>
+        </footer>
+      </section>
+
+      <section class="bb-page" aria-label="美股泡沫读数">
+        <div class="bb-board-head">
+          <div>
+            <h2>美股泡沫读数 · 标普500</h2>
+            <p class="st-formula">四项分位的等权近似 · 免费源无美股指数PE，估值维度缺失 · 不是桥水专有公式</p>
+          </div>
+          <p class="st-asof">数据截至 <span id="bb-us-asof">—</span></p>
+        </div>
+
+        <section class="bb-hero" aria-live="polite">
+          <div>
+            <div class="bb-kicker">综合分位</div>
+            <div class="bb-score" id="bb-us-score">—</div>
+            <div class="bb-zone" id="bb-us-zone">—</div>
+          </div>
+          <div class="bb-hero-side">
+            <div class="bb-delta" id="bb-us-delta">较上日 —</div>
+            <p class="bb-scale">0–20 冷 · 20–40 偏低 · 40–60 中性 · 60–80 偏热 · 80–100 泡沫</p>
+          </div>
+        </section>
+
+        <section class="bb-gauges" id="bb-us-gauges"></section>
+        <div id="bb-us-chart" class="bb-chart"></div>
+        <p id="bb-us-status" class="st-status" hidden></p>
+        <p id="bb-us-note" class="bb-us-note"></p>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/bubble.js?v=20261213a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

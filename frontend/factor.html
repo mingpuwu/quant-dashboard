@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 因子体检</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231c" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="ft-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" class="active" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>因子体检 · 技术面七维扫描</h1>
+        <p class="st-formula" id="ft-subtitle">
+          候选股池逐只做 BOLL / ATR / VCP / KDJ / ADX / OBV / 动量因子体检 · 趋势打分 + K 线形态 · 纯本地计算
+        </p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="ft-asof">—</b></span>
+        </div>
+        <div class="st-head-actions">
+          <button type="button" id="ft-ai-btn" class="sync-btn ft-ai-btn">AI体检</button>
+          <button type="button" id="ft-ai-config-btn" class="sync-btn ft-ai-config-btn" title="配置 AI 接口">AI配置</button>
+        </div>
+      </div>
+    </header>
+
+    <p id="ft-status" class="st-status" hidden></p>
+
+    <section class="ft-kpi-grid" aria-label="体检概览">
+      <article class="sc-card">
+        <div class="sc-kpi-label"><span>体检标的数</span></div>
+        <div class="sc-kpi-val accent" id="ft-total">—</div>
+        <div class="sc-kpi-sub" id="ft-total-sub">—</div>
+      </article>
+      <article class="sc-card">
+        <div class="sc-kpi-label"><span>平均体检分</span></div>
+        <div class="sc-kpi-val" id="ft-avg">—</div>
+        <div class="sc-kpi-sub">七维状态 + 量化综合分 + 趋势分 加权</div>
+      </article>
+      <article class="sc-card">
+        <div class="sc-kpi-label"><span>健康标的（≥70 分）</span></div>
+        <div class="sc-kpi-val up" id="ft-strong">—</div>
+        <div class="sc-kpi-sub">七维中多数为正面信号</div>
+      </article>
+      <article class="sc-card">
+        <div class="sc-kpi-label"><span>偏弱标的（&lt;45 分）</span></div>
+        <div class="sc-kpi-val down" id="ft-weak">—</div>
+        <div class="sc-kpi-sub">存在多项风险信号，谨慎对待</div>
+      </article>
+    </section>
+
+    <section class="sc-card" aria-label="因子体检榜单">
+      <div class="sc-section-head">
+        <div>
+          <h2>候选股因子体检榜单</h2>
+          <p class="sc-section-sub">
+            点击任意行查看该股七维体检明细、趋势打分、支撑压力与 K 线形态
+          </p>
+        </div>
+        <div class="sc-controls">
+          <div class="sc-seg" id="ft-sort-seg" role="group" aria-label="排序方式">
+            <button type="button" class="active" data-sort="score">按体检分</button>
+            <button type="button" data-sort="prob">按上涨概率</button>
+            <button type="button" data-sort="good">按正面项数</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-table-wrap">
+        <table class="sc-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>标的 / 行业</th>
+              <th class="num">体检分</th>
+              <th class="num">趋势分</th>
+              <th>均线结构</th>
+              <th>七维体检</th>
+              <th class="num">最新价 / 涨跌</th>
+              <th class="num">形态</th>
+            </tr>
+          </thead>
+          <tbody id="ft-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ft-detail-grid" aria-label="选中标的体检明细">
+      <article class="sc-card">
+        <div class="sc-detail-head">
+          <div class="sc-detail-title">
+            <h3 id="ft-detail-name">点击上方榜单查看体检明细</h3>
+            <span id="ft-detail-code" class="sc-stock-code"></span>
+          </div>
+          <div class="sc-detail-metrics" id="ft-detail-metrics"></div>
+        </div>
+        <div id="ft-radar-chart" class="sc-chart-box"></div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>七维体检结论</h2>
+            <p class="sc-section-sub">每项把裸因子翻译成可执行结论</p>
+          </div>
+        </div>
+        <ul class="ft-check-list" id="ft-check-list"></ul>
+      </article>
+    </section>
+
+    <section class="ft-detail-grid" aria-label="趋势与形态">
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>趋势打分与信号</h2>
+            <p class="sc-section-sub" id="ft-trend-sub">均线排列 / 乖离率 / 量能 / MACD / RSI 综合评分</p>
+          </div>
+        </div>
+        <div class="ft-trend-body">
+          <div class="ft-gauge" id="ft-gauge"></div>
+          <div class="ft-signal-cols">
+            <div>
+              <h4 class="ft-mini-title">信号理由</h4>
+              <ul class="ft-reason-list good" id="ft-reasons"></ul>
+            </div>
+            <div>
+              <h4 class="ft-mini-title">风险提示</h4>
+              <ul class="ft-reason-list bad" id="ft-risks"></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>关键价位与因子快照</h2>
+            <p class="sc-section-sub">支撑压力位由近期摆动高低点推导</p>
+          </div>
+        </div>
+        <div class="ft-levels" id="ft-levels"></div>
+        <div class="ft-factor-grid" id="ft-factor-grid"></div>
+      </article>
+    </section>
+
+    <footer class="st-foot">
+      <p id="ft-disclaimer"></p>
+    </footer>
+  </div>
+
+  <div class="ft-kline-pop" id="ft-kline-pop" role="dialog" aria-label="日 K 走势">
+    <div class="ft-kline-pop-head">
+      <div>
+        <h3 class="ft-kline-pop-title" id="ft-kline-title">日 K 走势</h3>
+        <p class="ft-kline-pop-sub" id="ft-kline-sub">前复权日 K · MA5 / MA10 / MA20 / MA60</p>
+      </div>
+      <button type="button" class="ft-kline-pop-close" id="ft-kline-close" aria-label="关闭">×</button>
+    </div>
+    <div id="ft-kline-chart" class="ft-kline-box"></div>
+  </div>
+
+  <div class="modal" id="ft-ai-modal" hidden>
+    <div class="modal-mask"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ft-ai-modal-title">
+      <div class="modal-title" id="ft-ai-modal-title">AI 体检总评</div>
+      <p class="modal-text" id="ft-ai-modal-text"></p>
+      <p class="ft-ai-modal-meta" id="ft-ai-modal-meta"></p>
+      <div class="ft-ai-modal-actions">
+        <button type="button" class="sync-btn" id="ft-ai-refresh" disabled>重新生成</button>
+        <button type="button" class="sync-btn" id="ft-ai-copy" disabled>复制结论</button>
+        <button type="button" class="sync-btn" id="ft-ai-config-open">接口配置</button>
+        <button type="button" class="modal-close" id="ft-ai-modal-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ft-ai-config-modal" hidden>
+    <div class="modal-mask"></div>
+    <div class="modal-box ft-ai-config-box" role="dialog" aria-modal="true" aria-labelledby="ft-ai-config-title">
+      <div class="modal-title" id="ft-ai-config-title">AI 接口配置</div>
+      <p class="ft-ai-config-tip">
+        支持 OpenAI 兼容接口（DeepSeek / 通义千问 / Kimi / OpenAI 等）。配置保存在本机
+        <code>backend/ai_config.json</code>，不会写入仓库或上传到其他位置。
+      </p>
+      <form id="ft-ai-config-form" class="ft-ai-config-form" autocomplete="off">
+        <label class="ft-ai-field">
+          <span>Base URL</span>
+          <input type="url" id="ft-ai-base-url" name="base_url" placeholder="https://api.deepseek.com/v1" required />
+        </label>
+        <label class="ft-ai-field">
+          <span>Model</span>
+          <input type="text" id="ft-ai-model" name="model" placeholder="deepseek-chat" required />
+        </label>
+        <label class="ft-ai-field">
+          <span>API Key</span>
+          <input type="password" id="ft-ai-api-key" name="api_key" placeholder="sk-..." autocomplete="new-password" />
+          <small class="ft-ai-field-hint" id="ft-ai-key-hint">尚未配置</small>
+        </label>
+        <p class="ft-ai-config-status" id="ft-ai-config-status" role="status"></p>
+        <div class="ft-ai-modal-actions">
+          <button type="button" class="sync-btn" id="ft-ai-config-cancel">取消</button>
+          <button type="submit" class="sync-btn" id="ft-ai-config-save">保存配置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/factor.js?v=20261231c"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>国家队宽基ETF持仓</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="nt-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" class="active" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>国家队宽基 ETF 持仓份额 vs 中证500</h1>
+        <p class="st-formula">2023-09 起 · 汇金与证金在定期报告前十名中的份额，报告期之间按持仓延伸</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="nt-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <section class="nt-stats" id="nt-stats" aria-live="polite"></section>
+    <div id="nt-chart" class="nt-chart"></div>
+    <p id="nt-status" class="st-status" hidden></p>
+
+    <h2 class="nt-h2">纳入的宽基</h2>
+    <div class="nt-table-wrap">
+      <table class="nt-table" id="nt-basket">
+        <thead>
+          <tr>
+            <th>代码</th>
+            <th>名称</th>
+            <th>最近报告</th>
+            <th>披露日</th>
+            <th>国家队份额</th>
+            <th>占当时总份额</th>
+            <th>报告日之后</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <footer class="st-foot nt-foot">
+      <p id="nt-note"></p>
+      <p>中证500 是日线收盘价。国家队份额不是交易所公布的日频数据：半年报和年报才会写出持有人名称，季报只有机构合计。前十名以外的持仓看不到。米色区间是最后一个报告日之后的推算，等下一份半年报或年报出来后要重估。</p>
+      <p>本图是持仓披露的整理，不构成投资建议。</p>
+    </footer>
+  </div>
+  <script src="js/national.js?v=20261207a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

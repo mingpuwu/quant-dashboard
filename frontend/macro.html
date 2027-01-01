@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 全球利率与通胀</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="mb-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" class="active" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>全球利率与通胀 · 主要经济体</h1>
+        <p class="st-formula">美国、日本、中国、韩国与欧洲主要国家的国债收益率和 CPI 同比 · 各源最新可得值 · 月度序列取月末</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="mb-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <section class="mb-grid" id="mb-grid" aria-live="polite"></section>
+    <div class="mb-charts">
+      <div class="mb-panel">
+        <h3 class="mb-chart-title">国债收益率 · 10年期（%）</h3>
+        <div id="mb-yield" class="bb-chart"></div>
+      </div>
+      <div class="mb-panel">
+        <h3 class="mb-chart-title">CPI 同比（%）</h3>
+        <div id="mb-cpi" class="bb-chart"></div>
+      </div>
+    </div>
+    <p id="mb-status" class="st-status" hidden></p>
+
+    <footer class="st-foot">
+      <p id="mb-note"></p>
+    </footer>
+  </div>
+
+  <script src="js/macro.js?v=20261207b"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

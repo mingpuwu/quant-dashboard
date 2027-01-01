@@ -1,0 +1,3029 @@
+{
+ "asof": "2026-12-31",
+ "updated_at": "2027-01-01 15:54:48",
+ "elapsed_sec": 5.91,
+ "source_panel_asof": "2026-12-31",
+ "kernel": {
+  "vendor": "daily_stock_analysis",
+  "modules": [
+   "src/quant_factors.py",
+   "src/stock_analyzer.py",
+   "src/core/candlestick_patterns.py",
+   "src/schemas/decision_scale.py"
+  ],
+  "python": "3.10.17"
+ },
+ "summary": {
+  "total": 20,
+  "avg_score": 58.6,
+  "strong": 0,
+  "weak": 1,
+  "skipped": 0
+ },
+ "dimensions": [
+  "趋势结构",
+  "波动收敛",
+  "趋势强度",
+  "超买超卖",
+  "量价配合",
+  "位置风险",
+  "波动幅度"
+ ],
+ "entries": [
+  {
+   "code": "300952",
+   "std_code": "SZ.300952",
+   "name": "恒辉安防",
+   "industry": "纺织",
+   "price": 23.51,
+   "pct_chg": 12.81,
+   "float_mcap_yi": 34.93,
+   "prob": 27.1,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 65,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅温和收敛（0.67x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "neutral",
+     "detail": "ADX 18.9，无明确趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 75.6 / RSI6 78.5"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "偏离 MA5 +11.4%，乖离过大"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.9%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 2,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 11.43,
+    "bias_ma10": 14.44,
+    "bias_ma20": 21.56,
+    "ma5": 21.098,
+    "ma10": 20.543,
+    "ma20": 19.341,
+    "ma60": 18.041,
+    "macd_status": "多头",
+    "rsi6": 78.5,
+    "rsi12": 70.8,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.63,
+    "support_levels": [
+     19.341
+    ],
+    "resistance_levels": [
+     24.3
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(11.4%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(70.8>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.300952",
+    "bars_analyzed": 520,
+    "current_price": 23.51,
+    "sufficient_data": true,
+    "boll_upper": 22.5064,
+    "boll_mid": 19.341,
+    "boll_lower": 16.1756,
+    "boll_pct_b": 1.1585,
+    "boll_bandwidth_pct": 32.73,
+    "prev_boll_bandwidth_pct": 26.86,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 22.28,
+    "donchian_low_20": 16.33,
+    "donchian_high_10": 22.28,
+    "donchian_low_10": 18.11,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 1.6321,
+    "atr_pct": 6.94,
+    "atr_stop_loss_long": 20.2459,
+    "atr_trailing_stop_long": 19.3294,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 30.0383,
+    "hv_20_annualized_pct": 75.28,
+    "vcp_contraction_ratio": 0.665,
+    "kdj_k": 69.66,
+    "kdj_d": 66.68,
+    "kdj_j": 75.63,
+    "kdj_status": "golden_cross",
+    "adx_14": 18.88,
+    "plus_di_14": 34.03,
+    "minus_di_14": 13.01,
+    "adx_regime": "emerging_trend",
+    "adx_direction": "bullish",
+    "obv": 2736396.0,
+    "obv_ma20": 2522972.45,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 19.7888,
+    "vwap_bias_pct": 18.8,
+    "mfi_14": 72.75,
+    "mfi_status": "bullish",
+    "roc_5_pct": 7.94,
+    "roc_20_pct": 29.89,
+    "roc_60_pct": 46.57,
+    "max_drawdown_60_pct": -31.48,
+    "dist_from_high_60_pct": -3.25,
+    "sharpe_60": 2.42,
+    "quant_regime": "range_bound",
+    "quant_composite_score": 88,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "KDJ bullish cross (golden_cross)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 1
+  },
+  {
+   "code": "301398",
+   "std_code": "SZ.301398",
+   "name": "星源卓镁",
+   "industry": "汽车",
+   "price": 55.91,
+   "pct_chg": 14.1,
+   "float_mcap_yi": 61.04,
+   "prob": 26.4,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 65,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.74x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "neutral",
+     "detail": "ADX 23.2，趋势初起"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 85.4 / RSI6 70.2"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-1.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.7%，波动剧烈"
+    }
+   ],
+   "good_count": 2,
+   "bad_count": 2,
+   "trend": {
+    "score": 62,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "买入",
+    "bias_ma5": 11.04,
+    "bias_ma10": 13.32,
+    "bias_ma20": 20.93,
+    "ma5": 50.35,
+    "ma10": 49.336,
+    "ma20": 46.233,
+    "ma60": 42.052,
+    "macd_status": "多头",
+    "rsi6": 70.2,
+    "rsi12": 66.4,
+    "rsi_status": "强势买入",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.5,
+    "support_levels": [
+     46.233
+    ],
+    "resistance_levels": [
+     56.48
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨",
+     "✅ ✅ RSI强势(66.4)，多头力量充足"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(11.0%>7.5%)，严禁追高！"
+    ],
+    "action": "buy",
+    "score_label": "买入"
+   },
+   "quant": {
+    "code": "SZ.301398",
+    "bars_analyzed": 520,
+    "current_price": 55.91,
+    "sufficient_data": true,
+    "boll_upper": 54.0147,
+    "boll_mid": 46.2335,
+    "boll_lower": 38.4523,
+    "boll_pct_b": 1.1218,
+    "boll_bandwidth_pct": 33.66,
+    "prev_boll_bandwidth_pct": 28.58,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 54.5,
+    "donchian_low_20": 39.0,
+    "donchian_high_10": 54.5,
+    "donchian_low_10": 42.17,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 4.3114,
+    "atr_pct": 7.71,
+    "atr_stop_loss_long": 47.2873,
+    "atr_trailing_stop_long": 46.5494,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 73.1554,
+    "hv_20_annualized_pct": 92.27,
+    "vcp_contraction_ratio": 0.737,
+    "kdj_k": 76.44,
+    "kdj_d": 71.97,
+    "kdj_j": 85.38,
+    "kdj_status": "golden_cross",
+    "adx_14": 23.24,
+    "plus_di_14": 27.68,
+    "minus_di_14": 10.87,
+    "adx_regime": "emerging_trend",
+    "adx_direction": "bullish",
+    "obv": 2623432.0,
+    "obv_ma20": 2340274.95,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 47.602,
+    "vwap_bias_pct": 17.45,
+    "mfi_14": 62.1,
+    "mfi_status": "bullish",
+    "roc_5_pct": 12.84,
+    "roc_20_pct": 30.54,
+    "roc_60_pct": 51.93,
+    "max_drawdown_60_pct": -21.13,
+    "dist_from_high_60_pct": -1.01,
+    "sharpe_60": 2.36,
+    "quant_regime": "range_bound",
+    "quant_composite_score": 88,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "KDJ bullish cross (golden_cross)"
+    ]
+   },
+   "patterns": [],
+   "rank": 2
+  },
+  {
+   "code": "688030",
+   "std_code": "SH.688030",
+   "name": "山石网科",
+   "industry": "计算机软件",
+   "price": 28.34,
+   "pct_chg": 19.98,
+   "float_mcap_yi": 51.08,
+   "prob": 27.2,
+   "bars_used": 511,
+   "last_date": "2026-12-31",
+   "factor_score": 64,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.50x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 48.3，强趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 85.2，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（0.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.7%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 3,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 21.27,
+    "bias_ma10": 27.59,
+    "bias_ma20": 36.9,
+    "ma5": 23.37,
+    "ma10": 22.211,
+    "ma20": 20.7,
+    "ma60": 17.207,
+    "macd_status": "多头",
+    "rsi6": 85.2,
+    "rsi12": 77.2,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.52,
+    "support_levels": [
+     20.7
+    ],
+    "resistance_levels": [],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(21.3%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(77.2>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688030",
+    "bars_analyzed": 511,
+    "current_price": 28.34,
+    "sufficient_data": true,
+    "boll_upper": 25.3031,
+    "boll_mid": 20.7005,
+    "boll_lower": 16.0979,
+    "boll_pct_b": 1.3299,
+    "boll_bandwidth_pct": 44.47,
+    "prev_boll_bandwidth_pct": 29.38,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 25.49,
+    "donchian_low_20": 17.25,
+    "donchian_high_10": 25.49,
+    "donchian_low_10": 18.4,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 2.183,
+    "atr_pct": 7.7,
+    "atr_stop_loss_long": 23.9739,
+    "atr_trailing_stop_long": 21.5789,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 37.0721,
+    "hv_20_annualized_pct": 111.88,
+    "vcp_contraction_ratio": 0.5026,
+    "kdj_k": 75.41,
+    "kdj_d": 65.05,
+    "kdj_j": 96.12,
+    "kdj_status": "overbought",
+    "adx_14": 48.31,
+    "plus_di_14": 41.1,
+    "minus_di_14": 6.7,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 158181427.0,
+    "obv_ma20": 81041926.4,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 20.9458,
+    "vwap_bias_pct": 35.3,
+    "mfi_14": 72.44,
+    "mfi_status": "bullish",
+    "roc_5_pct": 36.84,
+    "roc_20_pct": 38.92,
+    "roc_60_pct": 45.78,
+    "max_drawdown_60_pct": -43.67,
+    "dist_from_high_60_pct": 0.0,
+    "sharpe_60": 1.91,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "VCP volatility contraction (0.50x vs prior 20d)",
+     "Strong bullish trend (ADX=48.3)"
+    ]
+   },
+   "patterns": [],
+   "rank": 3
+  },
+  {
+   "code": "300659",
+   "std_code": "SZ.300659",
+   "name": "中孚信息",
+   "industry": "计算机软件",
+   "price": 14.14,
+   "pct_chg": 13.94,
+   "float_mcap_yi": 25.79,
+   "prob": 26.1,
+   "bars_used": 511,
+   "last_date": "2026-12-31",
+   "factor_score": 64,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.52x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 37.7，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 83.6，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-0.8%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.6%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 3,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 12.8,
+    "bias_ma10": 18.7,
+    "bias_ma20": 24.64,
+    "ma5": 12.536,
+    "ma10": 11.912,
+    "ma20": 11.345,
+    "ma60": 10.479,
+    "macd_status": "多头",
+    "rsi6": 83.6,
+    "rsi12": 75.9,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.54,
+    "support_levels": [
+     11.345
+    ],
+    "resistance_levels": [
+     14.25
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(12.8%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(75.9>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.300659",
+    "bars_analyzed": 511,
+    "current_price": 14.14,
+    "sufficient_data": true,
+    "boll_upper": 13.1048,
+    "boll_mid": 11.3445,
+    "boll_lower": 9.5842,
+    "boll_pct_b": 1.294,
+    "boll_bandwidth_pct": 31.03,
+    "prev_boll_bandwidth_pct": 21.53,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 13.12,
+    "donchian_low_20": 10.03,
+    "donchian_high_10": 13.12,
+    "donchian_low_10": 10.3,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 0.9346,
+    "atr_pct": 6.61,
+    "atr_stop_loss_long": 12.2708,
+    "atr_trailing_stop_long": 11.3901,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 17.8784,
+    "hv_20_annualized_pct": 72.83,
+    "vcp_contraction_ratio": 0.5215,
+    "kdj_k": 77.43,
+    "kdj_d": 67.5,
+    "kdj_j": 97.3,
+    "kdj_status": "overbought",
+    "adx_14": 37.7,
+    "plus_di_14": 37.14,
+    "minus_di_14": 8.32,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 2085911.0,
+    "obv_ma20": 829164.8,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 11.754,
+    "vwap_bias_pct": 20.3,
+    "mfi_14": 73.6,
+    "mfi_status": "bullish",
+    "roc_5_pct": 26.59,
+    "roc_20_pct": 25.91,
+    "roc_60_pct": 30.32,
+    "max_drawdown_60_pct": -32.69,
+    "dist_from_high_60_pct": -0.77,
+    "sharpe_60": 1.39,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "VCP volatility contraction (0.52x vs prior 20d)",
+     "Strong bullish trend (ADX=37.7)"
+    ]
+   },
+   "patterns": [],
+   "rank": 4
+  },
+  {
+   "code": "688651",
+   "std_code": "SH.688651",
+   "name": "盛邦安全",
+   "industry": "计算机软件",
+   "price": 43.08,
+   "pct_chg": 20.0,
+   "float_mcap_yi": 20.26,
+   "prob": 29.0,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 63,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.53x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 37.4，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 101.8，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（0.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 8.9%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 3,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 19.87,
+    "bias_ma10": 28.31,
+    "bias_ma20": 45.82,
+    "ma5": 35.94,
+    "ma10": 33.576,
+    "ma20": 29.544,
+    "ma60": 23.786,
+    "macd_status": "多头",
+    "rsi6": 78.7,
+    "rsi12": 73.7,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.16,
+    "support_levels": [
+     29.544
+    ],
+    "resistance_levels": [],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(19.9%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(73.7>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688651",
+    "bars_analyzed": 520,
+    "current_price": 43.08,
+    "sufficient_data": true,
+    "boll_upper": 40.2333,
+    "boll_mid": 29.5435,
+    "boll_lower": 18.8537,
+    "boll_pct_b": 1.1332,
+    "boll_bandwidth_pct": 72.37,
+    "prev_boll_bandwidth_pct": 61.84,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 37.59,
+    "donchian_low_20": 19.69,
+    "donchian_high_10": 37.59,
+    "donchian_low_10": 25.5,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 3.8383,
+    "atr_pct": 8.91,
+    "atr_stop_loss_long": 35.4035,
+    "atr_trailing_stop_long": 30.4276,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 58.433,
+    "hv_20_annualized_pct": 153.15,
+    "vcp_contraction_ratio": 0.5289,
+    "kdj_k": 85.04,
+    "kdj_d": 76.64,
+    "kdj_j": 101.84,
+    "kdj_status": "overbought",
+    "adx_14": 37.4,
+    "plus_di_14": 38.31,
+    "minus_di_14": 9.14,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 72971315.0,
+    "obv_ma20": 44838862.95,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 30.1719,
+    "vwap_bias_pct": 42.78,
+    "mfi_14": 77.02,
+    "mfi_status": "bullish",
+    "roc_5_pct": 38.74,
+    "roc_20_pct": 72.04,
+    "roc_60_pct": 82.08,
+    "max_drawdown_60_pct": -37.37,
+    "dist_from_high_60_pct": 0.0,
+    "sharpe_60": 2.5,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "VCP volatility contraction (0.53x vs prior 20d)",
+     "Strong bullish trend (ADX=37.4)"
+    ]
+   },
+   "patterns": [],
+   "rank": 5
+  },
+  {
+   "code": "003029",
+   "std_code": "SZ.003029",
+   "name": "吉大正元",
+   "industry": "计算机软件",
+   "price": 31.42,
+   "pct_chg": 10.01,
+   "float_mcap_yi": 55.17,
+   "prob": 27.3,
+   "bars_used": 512,
+   "last_date": "2026-12-31",
+   "factor_score": 63,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.43x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 34.8，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 114.2，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（0.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.4%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 3,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 16.67,
+    "bias_ma10": 25.39,
+    "bias_ma20": 29.96,
+    "ma5": 26.93,
+    "ma10": 25.057,
+    "ma20": 24.176,
+    "ma60": 20.098,
+    "macd_status": "多头",
+    "rsi6": 80.7,
+    "rsi12": 73.7,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 0.87,
+    "support_levels": [
+     24.176
+    ],
+    "resistance_levels": [],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(16.7%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(73.7>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.003029",
+    "bars_analyzed": 512,
+    "current_price": 31.42,
+    "sufficient_data": true,
+    "boll_upper": 29.083,
+    "boll_mid": 24.1765,
+    "boll_lower": 19.27,
+    "boll_pct_b": 1.2381,
+    "boll_bandwidth_pct": 40.59,
+    "prev_boll_bandwidth_pct": 32.89,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 28.56,
+    "donchian_low_20": 18.0,
+    "donchian_high_10": 28.56,
+    "donchian_low_10": 21.22,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 2.3374,
+    "atr_pct": 7.44,
+    "atr_stop_loss_long": 26.7451,
+    "atr_trailing_stop_long": 23.9655,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 40.7698,
+    "hv_20_annualized_pct": 103.81,
+    "vcp_contraction_ratio": 0.4281,
+    "kdj_k": 88.63,
+    "kdj_d": 75.87,
+    "kdj_j": 114.17,
+    "kdj_status": "overbought",
+    "adx_14": 34.84,
+    "plus_di_14": 41.38,
+    "minus_di_14": 10.55,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 4414345.0,
+    "obv_ma20": 3437363.05,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 23.8232,
+    "vwap_bias_pct": 31.89,
+    "mfi_14": 57.52,
+    "mfi_status": "bullish",
+    "roc_5_pct": 32.63,
+    "roc_20_pct": 53.34,
+    "roc_60_pct": 84.82,
+    "max_drawdown_60_pct": -47.84,
+    "dist_from_high_60_pct": 0.0,
+    "sharpe_60": 2.95,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "VCP volatility contraction (0.43x vs prior 20d)",
+     "Strong bullish trend (ADX=34.8)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    },
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 6
+  },
+  {
+   "code": "300579",
+   "std_code": "SZ.300579",
+   "name": "数字认证",
+   "industry": "计算机软件",
+   "price": 34.3,
+   "pct_chg": 11.44,
+   "float_mcap_yi": 90.14,
+   "prob": 27.2,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 63,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.50x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 39.9，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 80.1，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "偏离 MA5 +13.0%，乖离过大"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.8%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 3,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 13.02,
+    "bias_ma10": 18.05,
+    "bias_ma20": 23.7,
+    "ma5": 30.348,
+    "ma10": 29.055,
+    "ma20": 27.729,
+    "ma60": 24.407,
+    "macd_status": "多头",
+    "rsi6": 80.1,
+    "rsi12": 71.2,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.4,
+    "support_levels": [
+     27.729
+    ],
+    "resistance_levels": [
+     35.5
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(13.0%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(71.2>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.300579",
+    "bars_analyzed": 520,
+    "current_price": 34.3,
+    "sufficient_data": true,
+    "boll_upper": 32.1345,
+    "boll_mid": 27.729,
+    "boll_lower": 23.3235,
+    "boll_pct_b": 1.2458,
+    "boll_bandwidth_pct": 31.78,
+    "prev_boll_bandwidth_pct": 24.99,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 32.0,
+    "donchian_low_20": 23.38,
+    "donchian_high_10": 32.0,
+    "donchian_low_10": 24.24,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 2.6704,
+    "atr_pct": 7.79,
+    "atr_stop_loss_long": 28.9593,
+    "atr_trailing_stop_long": 27.0069,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 44.9814,
+    "hv_20_annualized_pct": 100.75,
+    "vcp_contraction_ratio": 0.4953,
+    "kdj_k": 76.0,
+    "kdj_d": 67.63,
+    "kdj_j": 92.74,
+    "kdj_status": "overbought",
+    "adx_14": 39.89,
+    "plus_di_14": 37.47,
+    "minus_di_14": 9.35,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 3973693.0,
+    "obv_ma20": 2994939.2,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 28.2073,
+    "vwap_bias_pct": 21.6,
+    "mfi_14": 64.87,
+    "mfi_status": "bullish",
+    "roc_5_pct": 21.63,
+    "roc_20_pct": 13.58,
+    "roc_60_pct": 51.5,
+    "max_drawdown_60_pct": -31.37,
+    "dist_from_high_60_pct": -3.38,
+    "sharpe_60": 2.02,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "VCP volatility contraction (0.50x vs prior 20d)",
+     "Strong bullish trend (ADX=39.9)"
+    ]
+   },
+   "patterns": [],
+   "rank": 7
+  },
+  {
+   "code": "300921",
+   "std_code": "SZ.300921",
+   "name": "南凌科技",
+   "industry": "互联网服务",
+   "price": 18.82,
+   "pct_chg": 11.76,
+   "float_mcap_yi": 30.47,
+   "prob": 27.1,
+   "bars_used": 512,
+   "last_date": "2026-12-31",
+   "factor_score": 63,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.75x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 36.3，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 91.5 / RSI6 77.7"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-2.5%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.5%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 2,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 7.63,
+    "bias_ma10": 14.81,
+    "bias_ma20": 26.39,
+    "ma5": 17.486,
+    "ma10": 16.392,
+    "ma20": 14.89,
+    "ma60": 13.971,
+    "macd_status": "多头",
+    "rsi6": 77.7,
+    "rsi12": 72.4,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.08,
+    "support_levels": [
+     14.89
+    ],
+    "resistance_levels": [
+     19.31
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(7.6%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(72.4>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.300921",
+    "bars_analyzed": 512,
+    "current_price": 18.82,
+    "sufficient_data": true,
+    "boll_upper": 18.5025,
+    "boll_mid": 14.89,
+    "boll_lower": 11.2775,
+    "boll_pct_b": 1.0439,
+    "boll_bandwidth_pct": 48.52,
+    "prev_boll_bandwidth_pct": 42.81,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 18.19,
+    "donchian_low_20": 12.49,
+    "donchian_high_10": 18.19,
+    "donchian_low_10": 13.21,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 1.2135,
+    "atr_pct": 6.45,
+    "atr_stop_loss_long": 16.393,
+    "atr_trailing_stop_long": 15.9563,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 23.6741,
+    "hv_20_annualized_pct": 101.25,
+    "vcp_contraction_ratio": 0.7481,
+    "kdj_k": 82.74,
+    "kdj_d": 78.36,
+    "kdj_j": 91.5,
+    "kdj_status": "overbought",
+    "adx_14": 36.28,
+    "plus_di_14": 39.27,
+    "minus_di_14": 7.99,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 7598824.0,
+    "obv_ma20": 6868066.35,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 15.576,
+    "vwap_bias_pct": 20.83,
+    "mfi_14": 72.13,
+    "mfi_status": "bullish",
+    "roc_5_pct": 17.7,
+    "roc_20_pct": 21.11,
+    "roc_60_pct": 21.5,
+    "max_drawdown_60_pct": -32.29,
+    "dist_from_high_60_pct": -2.54,
+    "sharpe_60": 1.28,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=36.3)"
+    ]
+   },
+   "patterns": [],
+   "rank": 8
+  },
+  {
+   "code": "603232",
+   "std_code": "SH.603232",
+   "name": "格尔软件",
+   "industry": "计算机软件",
+   "price": 28.18,
+   "pct_chg": 9.99,
+   "float_mcap_yi": 65.18,
+   "prob": 26.4,
+   "bars_used": 512,
+   "last_date": "2026-12-31",
+   "factor_score": 63,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.48x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 31.8，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 94.8 / RSI6 76.6"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-1.1%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 8.3%，波动剧烈"
+    }
+   ],
+   "good_count": 4,
+   "bad_count": 2,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 8.0,
+    "bias_ma10": 18.1,
+    "bias_ma20": 24.51,
+    "ma5": 26.092,
+    "ma10": 23.862,
+    "ma20": 22.634,
+    "ma60": 17.36,
+    "macd_status": "多头",
+    "rsi6": 76.6,
+    "rsi12": 71.6,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 0.92,
+    "support_levels": [
+     22.634
+    ],
+    "resistance_levels": [
+     28.48
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(8.0%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(71.6>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.603232",
+    "bars_analyzed": 512,
+    "current_price": 28.18,
+    "sufficient_data": true,
+    "boll_upper": 27.4495,
+    "boll_mid": 22.6335,
+    "boll_lower": 17.8175,
+    "boll_pct_b": 1.0758,
+    "boll_bandwidth_pct": 42.56,
+    "prev_boll_bandwidth_pct": 41.43,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 28.48,
+    "donchian_low_20": 16.3,
+    "donchian_high_10": 28.48,
+    "donchian_low_10": 19.5,
+    "donchian_signal": "inside",
+    "atr_14": 2.3279,
+    "atr_pct": 8.26,
+    "atr_stop_loss_long": 23.5242,
+    "atr_trailing_stop_long": 23.8599,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 37.4916,
+    "hv_20_annualized_pct": 111.8,
+    "vcp_contraction_ratio": 0.479,
+    "kdj_k": 82.38,
+    "kdj_d": 76.16,
+    "kdj_j": 94.81,
+    "kdj_status": "overbought",
+    "adx_14": 31.84,
+    "plus_di_14": 30.22,
+    "minus_di_14": 10.7,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 8634864.0,
+    "obv_ma20": 5943734.55,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 22.9281,
+    "vwap_bias_pct": 22.91,
+    "mfi_14": 78.96,
+    "mfi_status": "bullish",
+    "roc_5_pct": 25.92,
+    "roc_20_pct": 60.02,
+    "roc_60_pct": 82.51,
+    "max_drawdown_60_pct": -38.44,
+    "dist_from_high_60_pct": -1.05,
+    "sharpe_60": 2.77,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 71,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "VCP volatility contraction (0.48x vs prior 20d)",
+     "Strong bullish trend (ADX=31.8)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 9
+  },
+  {
+   "code": "688229",
+   "std_code": "SH.688229",
+   "name": "博睿数据",
+   "industry": "互联网服务",
+   "price": 79.88,
+   "pct_chg": 19.99,
+   "float_mcap_yi": 35.47,
+   "prob": 27.2,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 60,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.85x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 28.6，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 103.5，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（0.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.2%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 20.37,
+    "bias_ma10": 31.07,
+    "bias_ma20": 39.78,
+    "ma5": 66.364,
+    "ma10": 60.945,
+    "ma20": 57.145,
+    "ma60": 56.068,
+    "macd_status": "多头",
+    "rsi6": 93.1,
+    "rsi12": 83.9,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.78,
+    "support_levels": [
+     57.145
+    ],
+    "resistance_levels": [],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(20.4%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(83.9>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688229",
+    "bars_analyzed": 520,
+    "current_price": 79.88,
+    "sufficient_data": true,
+    "boll_upper": 70.2275,
+    "boll_mid": 57.145,
+    "boll_lower": 44.0625,
+    "boll_pct_b": 1.3689,
+    "boll_bandwidth_pct": 45.79,
+    "prev_boll_bandwidth_pct": 28.23,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 67.67,
+    "donchian_low_20": 49.61,
+    "donchian_high_10": 67.67,
+    "donchian_low_10": 52.68,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 4.9202,
+    "atr_pct": 6.16,
+    "atr_stop_loss_long": 70.0396,
+    "atr_trailing_stop_long": 59.1204,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 99.5607,
+    "hv_20_annualized_pct": 84.95,
+    "vcp_contraction_ratio": 0.8517,
+    "kdj_k": 84.41,
+    "kdj_d": 74.85,
+    "kdj_j": 103.54,
+    "kdj_status": "overbought",
+    "adx_14": 28.56,
+    "plus_di_14": 38.73,
+    "minus_di_14": 7.22,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 59916272.0,
+    "obv_ma20": 44629074.4,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 63.493,
+    "vwap_bias_pct": 25.81,
+    "mfi_14": 96.47,
+    "mfi_status": "overbought",
+    "roc_5_pct": 43.28,
+    "roc_20_pct": 41.03,
+    "roc_60_pct": 39.55,
+    "max_drawdown_60_pct": -29.78,
+    "dist_from_high_60_pct": 0.0,
+    "sharpe_60": 2.03,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 79,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=28.6)"
+    ]
+   },
+   "patterns": [],
+   "rank": 10
+  },
+  {
+   "code": "688225",
+   "std_code": "SH.688225",
+   "name": "亚信集团",
+   "industry": "计算机软件",
+   "price": 22.62,
+   "pct_chg": 12.54,
+   "float_mcap_yi": 90.48,
+   "prob": 27.1,
+   "bars_used": 511,
+   "last_date": "2026-12-31",
+   "factor_score": 60,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.94x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 41.2，强趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 89.0，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-0.9%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.1%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 14.64,
+    "bias_ma10": 24.61,
+    "bias_ma20": 38.64,
+    "ma5": 19.732,
+    "ma10": 18.152,
+    "ma20": 16.316,
+    "ma60": 14.939,
+    "macd_status": "多头",
+    "rsi6": 89.0,
+    "rsi12": 80.2,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.24,
+    "support_levels": [
+     16.316
+    ],
+    "resistance_levels": [
+     22.82
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(14.6%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(80.2>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688225",
+    "bars_analyzed": 511,
+    "current_price": 22.62,
+    "sufficient_data": true,
+    "boll_upper": 21.0514,
+    "boll_mid": 16.316,
+    "boll_lower": 11.5806,
+    "boll_pct_b": 1.1656,
+    "boll_bandwidth_pct": 58.05,
+    "prev_boll_bandwidth_pct": 47.09,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 21.2,
+    "donchian_low_20": 13.56,
+    "donchian_high_10": 21.2,
+    "donchian_low_10": 14.43,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 1.6049,
+    "atr_pct": 7.09,
+    "atr_stop_loss_long": 19.4103,
+    "atr_trailing_stop_long": 18.171,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 29.0395,
+    "hv_20_annualized_pct": 96.78,
+    "vcp_contraction_ratio": 0.9376,
+    "kdj_k": 84.71,
+    "kdj_d": 77.32,
+    "kdj_j": 99.51,
+    "kdj_status": "overbought",
+    "adx_14": 41.2,
+    "plus_di_14": 40.55,
+    "minus_di_14": 6.02,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 160400227.0,
+    "obv_ma20": 28692202.4,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 17.2247,
+    "vwap_bias_pct": 31.32,
+    "mfi_14": 78.4,
+    "mfi_status": "bullish",
+    "roc_5_pct": 33.45,
+    "roc_20_pct": 46.6,
+    "roc_60_pct": 51.81,
+    "max_drawdown_60_pct": -33.01,
+    "dist_from_high_60_pct": -0.88,
+    "sharpe_60": 1.88,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=41.2)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 11
+  },
+  {
+   "code": "688435",
+   "std_code": "SH.688435",
+   "name": "英方软件",
+   "industry": "计算机软件",
+   "price": 45.6,
+   "pct_chg": 20.0,
+   "float_mcap_yi": 25.56,
+   "prob": 29.2,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 59,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（1.09x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 46.2，强趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 100.1，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（0.0%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.7%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 48,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 15.67,
+    "bias_ma10": 28.51,
+    "bias_ma20": 52.11,
+    "ma5": 39.424,
+    "ma10": 35.483,
+    "ma20": 29.979,
+    "ma60": 27.041,
+    "macd_status": "多头",
+    "rsi6": 83.2,
+    "rsi12": 78.5,
+    "rsi_status": "超买",
+    "volume_status": "缩量上涨",
+    "volume_ratio_5d": 0.65,
+    "support_levels": [
+     29.979
+    ],
+    "resistance_levels": [],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(15.7%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(78.5>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688435",
+    "bars_analyzed": 520,
+    "current_price": 45.6,
+    "sufficient_data": true,
+    "boll_upper": 43.0433,
+    "boll_mid": 29.9785,
+    "boll_lower": 16.9137,
+    "boll_pct_b": 1.0978,
+    "boll_bandwidth_pct": 87.16,
+    "prev_boll_bandwidth_pct": 75.48,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 41.59,
+    "donchian_low_20": 22.7,
+    "donchian_high_10": 41.59,
+    "donchian_low_10": 23.84,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 3.5289,
+    "atr_pct": 7.74,
+    "atr_stop_loss_long": 38.5423,
+    "atr_trailing_stop_long": 35.1586,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 59.7154,
+    "hv_20_annualized_pct": 117.83,
+    "vcp_contraction_ratio": 1.0945,
+    "kdj_k": 86.23,
+    "kdj_d": 79.31,
+    "kdj_j": 100.06,
+    "kdj_status": "overbought",
+    "adx_14": 46.21,
+    "plus_di_14": 42.31,
+    "minus_di_14": 5.64,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 58419715.0,
+    "obv_ma20": 30126431.6,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 32.9156,
+    "vwap_bias_pct": 38.54,
+    "mfi_14": 78.72,
+    "mfi_status": "bullish",
+    "roc_5_pct": 32.79,
+    "roc_20_pct": 68.89,
+    "roc_60_pct": 58.0,
+    "max_drawdown_60_pct": -33.93,
+    "dist_from_high_60_pct": 0.0,
+    "sharpe_60": 2.34,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=46.2)"
+    ]
+   },
+   "patterns": [],
+   "rank": 12
+  },
+  {
+   "code": "000573",
+   "std_code": "SZ.000573",
+   "name": "粤宏远Ａ",
+   "industry": "环保",
+   "price": 7.82,
+   "pct_chg": 9.99,
+   "float_mcap_yi": 49.47,
+   "prob": 28.9,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 59,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "bad",
+     "detail": "波动反扩（2.02x），结构走坏"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 47.0，强趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 87.0 / RSI6 73.6"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-1.6%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.0%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 58,
+    "trend_status": "多头排列",
+    "ma_alignment": "多头排列 MA5>MA10>MA20",
+    "trend_strength": 75.0,
+    "buy_signal": "观望",
+    "bias_ma5": 4.8,
+    "bias_ma10": 14.65,
+    "bias_ma20": 43.47,
+    "ma5": 7.462,
+    "ma10": 6.821,
+    "ma20": 5.45,
+    "ma60": 4.359,
+    "macd_status": "多头",
+    "rsi6": 73.6,
+    "rsi12": 76.0,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.02,
+    "support_levels": [
+     5.45
+    ],
+    "resistance_levels": [
+     7.95
+    ],
+    "signal_reasons": [
+     "✅ 多头排列，顺势做多",
+     "⚡ 价格略高于MA5(4.8%)，可小仓介入",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "⚠️ ⚠️ RSI超买(76.0>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.000573",
+    "bars_analyzed": 520,
+    "current_price": 7.82,
+    "sufficient_data": true,
+    "boll_upper": 8.4834,
+    "boll_mid": 5.4505,
+    "boll_lower": 2.4176,
+    "boll_pct_b": 0.8906,
+    "boll_bandwidth_pct": 111.29,
+    "prev_boll_bandwidth_pct": 109.97,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 7.95,
+    "donchian_low_20": 3.67,
+    "donchian_high_10": 7.95,
+    "donchian_low_10": 4.28,
+    "donchian_signal": "inside",
+    "atr_14": 0.5463,
+    "atr_pct": 6.99,
+    "atr_stop_loss_long": 6.7274,
+    "atr_trailing_stop_long": 6.9919,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 10.0051,
+    "hv_20_annualized_pct": 96.44,
+    "vcp_contraction_ratio": 2.0202,
+    "kdj_k": 89.45,
+    "kdj_d": 90.67,
+    "kdj_j": 87.01,
+    "kdj_status": "overbought",
+    "adx_14": 47.02,
+    "plus_di_14": 40.1,
+    "minus_di_14": 13.91,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 14843147.0,
+    "obv_ma20": 9743715.05,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 6.4932,
+    "vwap_bias_pct": 20.43,
+    "mfi_14": 63.98,
+    "mfi_status": "bullish",
+    "roc_5_pct": 6.25,
+    "roc_20_pct": 96.48,
+    "roc_60_pct": 98.98,
+    "max_drawdown_60_pct": -24.61,
+    "dist_from_high_60_pct": -1.64,
+    "sharpe_60": 3.77,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 71,
+    "factor_signals": [
+     "Strong bullish trend (ADX=47.0)"
+    ]
+   },
+   "patterns": [],
+   "rank": 13
+  },
+  {
+   "code": "688023",
+   "std_code": "SH.688023",
+   "name": "安恒信息",
+   "industry": "计算机软件",
+   "price": 72.6,
+   "pct_chg": 19.04,
+   "float_mcap_yi": 74.03,
+   "prob": 27.4,
+   "bars_used": 511,
+   "last_date": "2026-12-31",
+   "factor_score": 59,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.72x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 46.3，强趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 83.6，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-0.8%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 7.1%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 52,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 15.33,
+    "bias_ma10": 24.3,
+    "bias_ma20": 38.49,
+    "ma5": 62.95,
+    "ma10": 58.407,
+    "ma20": 52.422,
+    "ma60": 46.451,
+    "macd_status": "多头",
+    "rsi6": 83.6,
+    "rsi12": 78.6,
+    "rsi_status": "超买",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.29,
+    "support_levels": [
+     52.422
+    ],
+    "resistance_levels": [
+     73.19
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(15.3%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(78.6>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688023",
+    "bars_analyzed": 511,
+    "current_price": 72.6,
+    "sufficient_data": true,
+    "boll_upper": 67.5132,
+    "boll_mid": 52.4225,
+    "boll_lower": 37.3318,
+    "boll_pct_b": 1.1685,
+    "boll_bandwidth_pct": 57.57,
+    "prev_boll_bandwidth_pct": 46.6,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 66.5,
+    "donchian_low_20": 43.37,
+    "donchian_high_10": 66.5,
+    "donchian_low_10": 45.56,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 5.1614,
+    "atr_pct": 7.11,
+    "atr_stop_loss_long": 62.2772,
+    "atr_trailing_stop_long": 57.2601,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 93.2455,
+    "hv_20_annualized_pct": 104.03,
+    "vcp_contraction_ratio": 0.7169,
+    "kdj_k": 84.67,
+    "kdj_d": 79.11,
+    "kdj_j": 95.79,
+    "kdj_status": "overbought",
+    "adx_14": 46.28,
+    "plus_di_14": 38.99,
+    "minus_di_14": 5.63,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 175108996.0,
+    "obv_ma20": 136022930.2,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 54.6633,
+    "vwap_bias_pct": 32.81,
+    "mfi_14": 84.6,
+    "mfi_status": "overbought",
+    "roc_5_pct": 28.5,
+    "roc_20_pct": 46.7,
+    "roc_60_pct": 63.22,
+    "max_drawdown_60_pct": -37.36,
+    "dist_from_high_60_pct": -0.81,
+    "sharpe_60": 2.16,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 79,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=46.3)"
+    ]
+   },
+   "patterns": [],
+   "rank": 14
+  },
+  {
+   "code": "688060",
+   "std_code": "SH.688060",
+   "name": "云涌科技",
+   "industry": "互联网服务",
+   "price": 40.6,
+   "pct_chg": 6.84,
+   "float_mcap_yi": 24.44,
+   "prob": 27.0,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 58,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "neutral",
+     "detail": "振幅平稳（0.98x）"
+    },
+    {
+     "name": "趋势强度",
+     "state": "neutral",
+     "detail": "ADX 19.6，无明确趋势"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 101.5，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-0.7%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.3%，波动剧烈"
+    }
+   ],
+   "good_count": 2,
+   "bad_count": 3,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 14.21,
+    "bias_ma10": 17.68,
+    "bias_ma20": 21.54,
+    "ma5": 35.55,
+    "ma10": 34.499,
+    "ma20": 33.403,
+    "ma60": 32.682,
+    "macd_status": "多头",
+    "rsi6": 82.0,
+    "rsi12": 72.3,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 2.88,
+    "support_levels": [
+     33.403
+    ],
+    "resistance_levels": [
+     40.88
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(14.2%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(72.3>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SH.688060",
+    "bars_analyzed": 520,
+    "current_price": 40.6,
+    "sufficient_data": true,
+    "boll_upper": 38.3656,
+    "boll_mid": 33.4035,
+    "boll_lower": 28.4414,
+    "boll_pct_b": 1.2251,
+    "boll_bandwidth_pct": 29.71,
+    "prev_boll_bandwidth_pct": 22.44,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 40.48,
+    "donchian_low_20": 29.81,
+    "donchian_high_10": 40.48,
+    "donchian_low_10": 30.5,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 2.5627,
+    "atr_pct": 6.31,
+    "atr_stop_loss_long": 35.4745,
+    "atr_trailing_stop_long": 35.6341,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 50.8509,
+    "hv_20_annualized_pct": 83.85,
+    "vcp_contraction_ratio": 0.981,
+    "kdj_k": 70.5,
+    "kdj_d": 55.03,
+    "kdj_j": 101.46,
+    "kdj_status": "overbought",
+    "adx_14": 19.63,
+    "plus_di_14": 33.59,
+    "minus_di_14": 13.09,
+    "adx_regime": "emerging_trend",
+    "adx_direction": "bullish",
+    "obv": 5455620.0,
+    "obv_ma20": -2285971.85,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 35.2908,
+    "vwap_bias_pct": 15.04,
+    "mfi_14": 78.41,
+    "mfi_status": "bullish",
+    "roc_5_pct": 25.62,
+    "roc_20_pct": 23.22,
+    "roc_60_pct": 13.79,
+    "max_drawdown_60_pct": -28.19,
+    "dist_from_high_60_pct": -0.68,
+    "sharpe_60": 1.01,
+    "quant_regime": "overbought_extension",
+    "quant_composite_score": 83,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout"
+    ]
+   },
+   "patterns": [],
+   "rank": 15
+  },
+  {
+   "code": "300386",
+   "std_code": "SZ.300386",
+   "name": "飞天诚信",
+   "industry": "计算机硬件",
+   "price": 16.6,
+   "pct_chg": 9.72,
+   "float_mcap_yi": 42.7,
+   "prob": 27.2,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 57,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.54x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 39.1，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 93.3 / RSI6 72.8"
+    },
+    {
+     "name": "量价配合",
+     "state": "bad",
+     "detail": "OBV 背离（bearish_divergence）"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "贴近 60 日高点（-1.5%），追高风险"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 8.4%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 3,
+   "trend": {
+    "score": 60,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "买入",
+    "bias_ma5": 9.38,
+    "bias_ma10": 16.38,
+    "bias_ma20": 21.04,
+    "ma5": 15.176,
+    "ma10": 14.264,
+    "ma20": 13.715,
+    "ma60": 11.64,
+    "macd_status": "多头",
+    "rsi6": 72.8,
+    "rsi12": 68.9,
+    "rsi_status": "强势买入",
+    "volume_status": "量能正常",
+    "volume_ratio_5d": 1.16,
+    "support_levels": [
+     13.715
+    ],
+    "resistance_levels": [
+     16.85
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨",
+     "✅ ✅ RSI强势(68.9)，多头力量充足"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(9.4%>7.5%)，严禁追高！"
+    ],
+    "action": "buy",
+    "score_label": "买入"
+   },
+   "quant": {
+    "code": "SZ.300386",
+    "bars_analyzed": 520,
+    "current_price": 16.6,
+    "sufficient_data": true,
+    "boll_upper": 16.0957,
+    "boll_mid": 13.715,
+    "boll_lower": 11.3343,
+    "boll_pct_b": 1.1059,
+    "boll_bandwidth_pct": 34.72,
+    "prev_boll_bandwidth_pct": 32.3,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 16.81,
+    "donchian_low_20": 10.36,
+    "donchian_high_10": 16.81,
+    "donchian_low_10": 12.27,
+    "donchian_signal": "inside",
+    "atr_14": 1.3933,
+    "atr_pct": 8.39,
+    "atr_stop_loss_long": 13.8134,
+    "atr_trailing_stop_long": 14.0737,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 22.1731,
+    "hv_20_annualized_pct": 116.06,
+    "vcp_contraction_ratio": 0.5425,
+    "kdj_k": 72.49,
+    "kdj_d": 62.09,
+    "kdj_j": 93.3,
+    "kdj_status": "overbought",
+    "adx_14": 39.1,
+    "plus_di_14": 31.8,
+    "minus_di_14": 7.89,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 11925851.0,
+    "obv_ma20": 11113456.65,
+    "obv_trend": "rising",
+    "obv_divergence": "bearish_divergence",
+    "vwap_20": 13.931,
+    "vwap_bias_pct": 19.16,
+    "mfi_14": 59.54,
+    "mfi_status": "bullish",
+    "roc_5_pct": 21.7,
+    "roc_20_pct": 44.35,
+    "roc_60_pct": 56.6,
+    "max_drawdown_60_pct": -30.74,
+    "dist_from_high_60_pct": -1.48,
+    "sharpe_60": 2.39,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 64,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "VCP volatility contraction (0.54x vs prior 20d)",
+     "Strong bullish trend (ADX=39.1)",
+     "OBV bearish divergence"
+    ]
+   },
+   "patterns": [],
+   "rank": 16
+  },
+  {
+   "code": "002474",
+   "std_code": "SZ.002474",
+   "name": "榕基软件",
+   "industry": "计算机软件",
+   "price": 7.84,
+   "pct_chg": 3.16,
+   "float_mcap_yi": 42.12,
+   "prob": 26.2,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 57,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "bad",
+     "detail": "波动反扩（1.21x），结构走坏"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 27.7，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "RSI6 88.9，超买区"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "偏离 MA5 +10.1%，乖离过大"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.3%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 4,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 10.11,
+    "bias_ma10": 22.81,
+    "bias_ma20": 30.71,
+    "ma5": 7.12,
+    "ma10": 6.384,
+    "ma20": 5.998,
+    "ma60": 5.856,
+    "macd_status": "多头",
+    "rsi6": 88.9,
+    "rsi12": 79.5,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.78,
+    "support_levels": [
+     5.998
+    ],
+    "resistance_levels": [
+     8.28
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(10.1%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(79.5>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.002474",
+    "bars_analyzed": 520,
+    "current_price": 7.84,
+    "sufficient_data": true,
+    "boll_upper": 7.4214,
+    "boll_mid": 5.998,
+    "boll_lower": 4.5746,
+    "boll_pct_b": 1.147,
+    "boll_bandwidth_pct": 47.46,
+    "prev_boll_bandwidth_pct": 38.81,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 7.6,
+    "donchian_low_20": 5.28,
+    "donchian_high_10": 7.6,
+    "donchian_low_10": 5.4,
+    "donchian_signal": "breakout_20_high",
+    "atr_14": 0.4974,
+    "atr_pct": 6.34,
+    "atr_stop_loss_long": 6.8451,
+    "atr_trailing_stop_long": 6.6948,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 9.8297,
+    "hv_20_annualized_pct": 73.17,
+    "vcp_contraction_ratio": 1.2065,
+    "kdj_k": 84.37,
+    "kdj_d": 77.15,
+    "kdj_j": 98.81,
+    "kdj_status": "overbought",
+    "adx_14": 27.67,
+    "plus_di_14": 39.58,
+    "minus_di_14": 7.12,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 10712498.0,
+    "obv_ma20": 6596118.4,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 6.5993,
+    "vwap_bias_pct": 18.8,
+    "mfi_14": 92.09,
+    "mfi_status": "overbought",
+    "roc_5_pct": 36.59,
+    "roc_20_pct": 31.76,
+    "roc_60_pct": 25.44,
+    "max_drawdown_60_pct": -33.19,
+    "dist_from_high_60_pct": -5.31,
+    "sharpe_60": 1.48,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 79,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "20-day Donchian high breakout",
+     "Strong bullish trend (ADX=27.7)"
+    ]
+   },
+   "patterns": [],
+   "rank": 17
+  },
+  {
+   "code": "301153",
+   "std_code": "SZ.301153",
+   "name": "中科江南",
+   "industry": "计算机软件",
+   "price": 21.62,
+   "pct_chg": 12.08,
+   "float_mcap_yi": 71.72,
+   "prob": 26.1,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 51,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "good",
+     "detail": "振幅显著收敛（0.36x），蓄势突破形态"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 27.2，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "bad",
+     "detail": "KDJ J 值 101.0，严重超买"
+    },
+    {
+     "name": "量价配合",
+     "state": "bad",
+     "detail": "OBV 背离（bearish_divergence）"
+    },
+    {
+     "name": "位置风险",
+     "state": "bad",
+     "detail": "偏离 MA5 +12.5%，乖离过大"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 6.1%，波动剧烈"
+    }
+   ],
+   "good_count": 3,
+   "bad_count": 4,
+   "trend": {
+    "score": 54,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 12.48,
+    "bias_ma10": 16.62,
+    "bias_ma20": 18.95,
+    "ma5": 19.222,
+    "ma10": 18.539,
+    "ma20": 18.176,
+    "ma60": 17.486,
+    "macd_status": "多头",
+    "rsi6": 83.0,
+    "rsi12": 70.8,
+    "rsi_status": "超买",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 2.04,
+    "support_levels": [
+     18.176
+    ],
+    "resistance_levels": [
+     22.36
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "✓ 多头排列，持续上涨"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(12.5%>7.5%)，严禁追高！",
+     "⚠️ ⚠️ RSI超买(70.8>70)，短期回调风险高"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.301153",
+    "bars_analyzed": 520,
+    "current_price": 21.62,
+    "sufficient_data": true,
+    "boll_upper": 20.3968,
+    "boll_mid": 18.176,
+    "boll_lower": 15.9552,
+    "boll_pct_b": 1.2754,
+    "boll_bandwidth_pct": 24.44,
+    "prev_boll_bandwidth_pct": 21.6,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 22.36,
+    "donchian_low_20": 16.06,
+    "donchian_high_10": 19.54,
+    "donchian_low_10": 16.4,
+    "donchian_signal": "inside",
+    "atr_14": 1.3167,
+    "atr_pct": 6.09,
+    "atr_stop_loss_long": 18.9866,
+    "atr_trailing_stop_long": 20.021,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 26.8868,
+    "hv_20_annualized_pct": 77.78,
+    "vcp_contraction_ratio": 0.3633,
+    "kdj_k": 81.53,
+    "kdj_d": 71.8,
+    "kdj_j": 100.97,
+    "kdj_status": "overbought",
+    "adx_14": 27.19,
+    "plus_di_14": 39.65,
+    "minus_di_14": 13.2,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": 1944632.0,
+    "obv_ma20": 1465894.9,
+    "obv_trend": "rising",
+    "obv_divergence": "bearish_divergence",
+    "vwap_20": 18.6105,
+    "vwap_bias_pct": 16.17,
+    "mfi_14": 69.31,
+    "mfi_status": "bullish",
+    "roc_5_pct": 17.12,
+    "roc_20_pct": 4.39,
+    "roc_60_pct": 29.46,
+    "max_drawdown_60_pct": -23.18,
+    "dist_from_high_60_pct": -3.31,
+    "sharpe_60": 1.42,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 58,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "VCP volatility contraction (0.36x vs prior 20d)",
+     "Strong bullish trend (ADX=27.2)",
+     "OBV bearish divergence"
+    ]
+   },
+   "patterns": [],
+   "rank": 18
+  },
+  {
+   "code": "300779",
+   "std_code": "SZ.300779",
+   "name": "惠城环保",
+   "industry": "环保",
+   "price": 30.51,
+   "pct_chg": -5.8,
+   "float_mcap_yi": 73.73,
+   "prob": 27.1,
+   "bars_used": 520,
+   "last_date": "2026-12-31",
+   "factor_score": 46,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "good",
+     "detail": "均线多头排列，趋势向上"
+    },
+    {
+     "name": "波动收敛",
+     "state": "bad",
+     "detail": "波动反扩（1.21x），结构走坏"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 33.8，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 92.6 / RSI6 73.3"
+    },
+    {
+     "name": "量价配合",
+     "state": "bad",
+     "detail": "OBV 背离（bearish_divergence）"
+    },
+    {
+     "name": "位置风险",
+     "state": "neutral",
+     "detail": "距 60 日高点 -43.7%，深水区"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 8.7%，波动剧烈"
+    }
+   ],
+   "good_count": 2,
+   "bad_count": 3,
+   "trend": {
+    "score": 44,
+    "trend_status": "强势多头",
+    "ma_alignment": "强势多头排列，均线发散上行",
+    "trend_strength": 90.0,
+    "buy_signal": "观望",
+    "bias_ma5": 13.69,
+    "bias_ma10": 23.16,
+    "bias_ma20": 23.17,
+    "ma5": 26.836,
+    "ma10": 24.773,
+    "ma20": 24.771,
+    "ma60": 34.331,
+    "macd_status": "空头",
+    "rsi6": 73.3,
+    "rsi12": 62.5,
+    "rsi_status": "强势买入",
+    "volume_status": "放量下跌",
+    "volume_ratio_5d": 4.56,
+    "support_levels": [
+     24.771
+    ],
+    "resistance_levels": [
+     37.39
+    ],
+    "signal_reasons": [
+     "✅ 强势多头，顺势做多",
+     "⚠ 空头排列，持续下跌",
+     "✅ ✅ RSI强势(62.5)，多头力量充足"
+    ],
+    "risk_factors": [
+     "❌ 乖离率过高(13.7%>7.5%)，严禁追高！",
+     "⚠️ 放量下跌，注意风险"
+    ],
+    "action": "watch",
+    "score_label": "观望"
+   },
+   "quant": {
+    "code": "SZ.300779",
+    "bars_analyzed": 520,
+    "current_price": 30.51,
+    "sufficient_data": true,
+    "boll_upper": 29.9678,
+    "boll_mid": 24.7705,
+    "boll_lower": 19.5732,
+    "boll_pct_b": 1.0522,
+    "boll_bandwidth_pct": 41.96,
+    "prev_boll_bandwidth_pct": 37.73,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 32.39,
+    "donchian_low_20": 21.59,
+    "donchian_high_10": 32.39,
+    "donchian_low_10": 21.59,
+    "donchian_signal": "inside",
+    "atr_14": 2.6466,
+    "atr_pct": 8.67,
+    "atr_stop_loss_long": 25.2168,
+    "atr_trailing_stop_long": 27.9358,
+    "atr_trailing_stop_breached": false,
+    "atr_take_profit_2r": 41.0964,
+    "hv_20_annualized_pct": 106.85,
+    "vcp_contraction_ratio": 1.2144,
+    "kdj_k": 60.65,
+    "kdj_d": 44.69,
+    "kdj_j": 92.56,
+    "kdj_status": "overbought",
+    "adx_14": 33.83,
+    "plus_di_14": 42.37,
+    "minus_di_14": 13.9,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bullish",
+    "obv": -1936116.0,
+    "obv_ma20": -1460351.2,
+    "obv_trend": "falling",
+    "obv_divergence": "bearish_divergence",
+    "vwap_20": 26.3874,
+    "vwap_bias_pct": 15.62,
+    "mfi_14": 63.12,
+    "mfi_status": "bullish",
+    "roc_5_pct": 37.0,
+    "roc_20_pct": 11.96,
+    "roc_60_pct": -41.2,
+    "max_drawdown_60_pct": -57.74,
+    "dist_from_high_60_pct": -43.74,
+    "sharpe_60": -1.42,
+    "quant_regime": "trending_bullish",
+    "quant_composite_score": 52,
+    "factor_signals": [
+     "Price broke above upper Bollinger Band",
+     "Strong bullish trend (ADX=33.8)",
+     "OBV bearish divergence"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 19
+  },
+  {
+   "code": "605255",
+   "std_code": "SH.605255",
+   "name": "天普股份",
+   "industry": "汽车",
+   "price": 32.79,
+   "pct_chg": 10.0,
+   "float_mcap_yi": 43.96,
+   "prob": 26.6,
+   "bars_used": 512,
+   "last_date": "2026-12-31",
+   "factor_score": 34,
+   "checks": [
+    {
+     "name": "趋势结构",
+     "state": "bad",
+     "detail": "均线空头排列，趋势向下"
+    },
+    {
+     "name": "波动收敛",
+     "state": "bad",
+     "detail": "波动反扩（1.83x），结构走坏"
+    },
+    {
+     "name": "趋势强度",
+     "state": "good",
+     "detail": "ADX 35.8，趋势成形"
+    },
+    {
+     "name": "超买超卖",
+     "state": "neutral",
+     "detail": "KDJ J 53.7 / RSI6 42.4"
+    },
+    {
+     "name": "量价配合",
+     "state": "good",
+     "detail": "OBV 上行，量能支撑"
+    },
+    {
+     "name": "位置风险",
+     "state": "neutral",
+     "detail": "距 60 日高点 -55.6%，深水区"
+    },
+    {
+     "name": "波动幅度",
+     "state": "bad",
+     "detail": "ATR 14.0%，波动剧烈"
+    }
+   ],
+   "good_count": 2,
+   "bad_count": 3,
+   "trend": {
+    "score": 21,
+    "trend_status": "强势空头",
+    "ma_alignment": "强势空头排列，均线发散下行",
+    "trend_strength": 10.0,
+    "buy_signal": "强烈卖出",
+    "bias_ma5": 15.69,
+    "bias_ma10": -1.1,
+    "bias_ma20": -26.78,
+    "ma5": 28.344,
+    "ma10": 33.156,
+    "ma20": 44.782,
+    "ma60": 52.818,
+    "macd_status": "空头",
+    "rsi6": 42.4,
+    "rsi12": 35.6,
+    "rsi_status": "弱势",
+    "volume_status": "放量上涨",
+    "volume_ratio_5d": 1.91,
+    "support_levels": [],
+    "resistance_levels": [
+     69.5
+    ],
+    "signal_reasons": [
+     "⚠ 空头排列，持续下跌",
+     "⚡ RSI弱势(35.6)，关注反弹"
+    ],
+    "risk_factors": [
+     "⚠️ 强势空头，不宜做多",
+     "❌ 乖离率过高(15.7%>5.0%)，严禁追高！"
+    ],
+    "action": "reduce",
+    "score_label": "减仓"
+   },
+   "quant": {
+    "code": "SH.605255",
+    "bars_analyzed": 512,
+    "current_price": 32.79,
+    "sufficient_data": true,
+    "boll_upper": 71.0388,
+    "boll_mid": 44.782,
+    "boll_lower": 18.5252,
+    "boll_pct_b": 0.2716,
+    "boll_bandwidth_pct": 117.27,
+    "prev_boll_bandwidth_pct": 116.01,
+    "boll_squeeze": false,
+    "boll_squeeze_prior": false,
+    "boll_squeeze_breakout": false,
+    "donchian_high_20": 69.5,
+    "donchian_low_20": 22.18,
+    "donchian_high_10": 49.9,
+    "donchian_low_10": 22.18,
+    "donchian_signal": "inside",
+    "atr_14": 4.599,
+    "atr_pct": 14.03,
+    "atr_stop_loss_long": 23.5919,
+    "atr_trailing_stop_long": 60.1467,
+    "atr_trailing_stop_breached": true,
+    "atr_take_profit_2r": 51.1861,
+    "hv_20_annualized_pct": 123.93,
+    "vcp_contraction_ratio": 1.8313,
+    "kdj_k": 27.48,
+    "kdj_d": 14.35,
+    "kdj_j": 53.74,
+    "kdj_status": "neutral",
+    "adx_14": 35.81,
+    "plus_di_14": 18.65,
+    "minus_di_14": 41.04,
+    "adx_regime": "strong_trend",
+    "adx_direction": "bearish",
+    "obv": 1937814.0,
+    "obv_ma20": 1745968.9,
+    "obv_trend": "rising",
+    "obv_divergence": "none",
+    "vwap_20": 40.7856,
+    "vwap_bias_pct": -19.6,
+    "mfi_14": 68.97,
+    "mfi_status": "bullish",
+    "roc_5_pct": 7.79,
+    "roc_20_pct": -48.44,
+    "roc_60_pct": -40.49,
+    "max_drawdown_60_pct": -66.62,
+    "dist_from_high_60_pct": -55.58,
+    "sharpe_60": -1.58,
+    "quant_regime": "trending_bearish",
+    "quant_composite_score": 35,
+    "factor_signals": [
+     "Chandelier 2xATR trailing stop breached",
+     "Strong bearish trend (ADX=35.8)"
+    ]
+   },
+   "patterns": [
+    {
+     "pattern_id": "",
+     "date": "",
+     "pre_trend": "unknown"
+    }
+   ],
+   "rank": 20
+  }
+ ],
+ "skipped": [],
+ "disclaimer": "因子体检为规则化技术面统计，不构成投资建议。"
+}

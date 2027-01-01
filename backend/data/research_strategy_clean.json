@@ -1,0 +1,145 @@
+{
+  "note": "T日收盘出信号，T+1生效；含单边0.05%成本；空仓期按年化2%计息",
+  "results": {
+    "沪深300": {
+      "buy_hold": {
+        "total": -2.4,
+        "cagr": -0.27,
+        "vol": 19.22,
+        "mdd": -45.6,
+        "sharpe": -0.12,
+        "calmar": -0.01
+      },
+      "ma60": {
+        "total": 37.4,
+        "cagr": 3.72,
+        "vol": 13.21,
+        "mdd": -26.8,
+        "sharpe": 0.13,
+        "calmar": 0.14,
+        "exposure": 45.9
+      },
+      "ma200": {
+        "total": 12.1,
+        "cagr": 1.32,
+        "vol": 14.15,
+        "mdd": -28.95,
+        "sharpe": -0.05,
+        "calmar": 0.05,
+        "exposure": 50.0
+      }
+    },
+    "中证500": {
+      "buy_hold": {
+        "total": 3.5,
+        "cagr": 0.4,
+        "vol": 23.05,
+        "mdd": -41.81,
+        "sharpe": -0.07,
+        "calmar": 0.01
+      },
+      "ma60": {
+        "total": 24.0,
+        "cagr": 2.51,
+        "vol": 15.61,
+        "mdd": -27.43,
+        "sharpe": 0.03,
+        "calmar": 0.09,
+        "exposure": 45.7
+      },
+      "ma200": {
+        "total": 33.9,
+        "cagr": 3.41,
+        "vol": 16.72,
+        "mdd": -32.41,
+        "sharpe": 0.08,
+        "calmar": 0.11,
+        "exposure": 53.1
+      }
+    },
+    "中证1000": {
+      "buy_hold": {
+        "total": -12.6,
+        "cagr": -1.54,
+        "vol": 25.37,
+        "mdd": -46.71,
+        "sharpe": -0.14,
+        "calmar": -0.03
+      },
+      "ma60": {
+        "total": 26.4,
+        "cagr": 2.73,
+        "vol": 16.71,
+        "mdd": -26.99,
+        "sharpe": 0.04,
+        "calmar": 0.1,
+        "exposure": 45.0
+      },
+      "ma200": {
+        "total": 20.0,
+        "cagr": 2.12,
+        "vol": 17.57,
+        "mdd": -35.03,
+        "sharpe": 0.01,
+        "calmar": 0.06,
+        "exposure": 50.1
+      }
+    },
+    "纳斯达克": {
+      "buy_hold": {
+        "total": 229.8,
+        "cagr": 14.17,
+        "vol": 23.49,
+        "mdd": -36.4,
+        "sharpe": 0.52,
+        "calmar": 0.39
+      },
+      "ma60": {
+        "total": 93.9,
+        "cagr": 7.63,
+        "vol": 14.16,
+        "mdd": -30.39,
+        "sharpe": 0.4,
+        "calmar": 0.25,
+        "exposure": 67.0
+      },
+      "ma200": {
+        "total": 195.2,
+        "cagr": 12.78,
+        "vol": 15.67,
+        "mdd": -22.77,
+        "sharpe": 0.69,
+        "calmar": 0.56,
+        "exposure": 70.5
+      }
+    },
+    "恒生指数": {
+      "buy_hold": {
+        "total": -27.5,
+        "cagr": -3.58,
+        "vol": 22.85,
+        "mdd": -55.7,
+        "sharpe": -0.24,
+        "calmar": -0.06
+      },
+      "ma60": {
+        "total": -30.9,
+        "cagr": -4.11,
+        "vol": 14.15,
+        "mdd": -38.03,
+        "sharpe": -0.43,
+        "calmar": -0.11,
+        "exposure": 42.7
+      },
+      "ma200": {
+        "total": -6.1,
+        "cagr": -0.71,
+        "vol": 13.67,
+        "mdd": -30.88,
+        "sharpe": -0.2,
+        "calmar": -0.02,
+        "exposure": 41.3
+      }
+    }
+  }
+}

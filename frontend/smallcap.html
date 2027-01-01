@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 小市值异动预测</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="sc-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" class="active" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>小市值异常波动预测 · A 股 Top 10</h1>
+        <p class="st-formula" id="sc-subtitle">
+          20–100 亿小市值样本池 · 截面 GBDT + Platt/保序概率校准 · 预测未来 5 日相对中证1000 超额 ≥ 5% 概率
+        </p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="sc-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <p id="sc-status" class="st-status" hidden></p>
+
+    <!-- 四大核心概览卡片 -->
+    <section class="sc-kpi-grid" aria-label="模型与环境概览">
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>小盘风格门控</span>
+          <span id="sc-regime-pill" class="sc-pill neutral">—</span>
+        </div>
+        <div class="sc-kpi-val" id="sc-regime-val">—</div>
+        <div class="sc-kpi-sub" id="sc-regime-sub">联动看板中证1000 / 国证2000 情绪温度计</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>今日异动筛选漏斗</span>
+          <span class="sc-pill neutral" id="sc-mcap-tag">20–100亿</span>
+        </div>
+        <div class="sc-kpi-val accent" id="sc-funnel-val">—</div>
+        <div class="sc-kpi-sub" id="sc-funnel-sub">—</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>样本外 Top 10 达标胜率</span>
+          <span id="sc-lift-pill" class="sc-pill favorable">—</span>
+        </div>
+        <div class="sc-kpi-val up" id="sc-hit-val">—</div>
+        <div class="sc-kpi-sub" id="sc-hit-sub">—</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>概率校准与模型可靠度</span>
+          <span class="sc-pill neutral" id="sc-auc-pill">OOS AUC —</span>
+        </div>
+        <div class="sc-kpi-val" id="sc-brier-val">—</div>
+        <div class="sc-kpi-sub" id="sc-model-sub">—</div>
+      </article>
+    </section>
+
+    <!-- Top 10 预测榜单 -->
+    <section class="sc-card" aria-label="未来5日超额上涨概率榜单">
+      <div class="sc-section-head">
+        <div>
+          <h2>未来 5 日继续大涨概率 Top 榜单</h2>
+          <p class="sc-section-sub">
+            点击任意行可查看近 60 日 K 线走势与 TreeSHAP 概率归因拆解 · 概率经样本外校准，绝非虚高打分
+          </p>
+        </div>
+        <div class="sc-controls">
+          <div class="sc-seg" id="sc-sort-seg" role="group" aria-label="排序方式">
+            <button type="button" class="active" data-sort="prob">按上涨概率</button>
+            <button type="button" data-sort="edge">按盈亏概率比</button>
+            <button type="button" data-sort="anomaly">按异动强度</button>
+          </div>
+          <div class="sc-seg" id="sc-limit-seg" role="group" aria-label="显示数量">
+            <button type="button" class="active" data-limit="10">Top 10</button>
+            <button type="button" data-limit="20">Top 20</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-table-wrap">
+        <table class="sc-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>标的 / 所属行业</th>
+              <th>5日超额≥5% 概率</th>
+              <th class="num">5日回撤风险</th>
+              <th class="num">最新价 / 涨跌</th>
+              <th class="num">总市值</th>
+              <th class="num">换手 / 量比</th>
+              <th>异动驱动信号 &amp; 风险警示</th>
+            </tr>
+          </thead>
+          <tbody id="sc-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 个股深度归因联动面板 -->
+    <section class="sc-detail-grid" aria-label="选中标的深度归因">
+      <article class="sc-card">
+        <div class="sc-detail-head">
+          <div class="sc-detail-title">
+            <h3 id="sc-detail-name">点击上方榜单查看个股走势</h3>
+            <span id="sc-detail-code" class="sc-stock-code"></span>
+          </div>
+          <div class="sc-detail-metrics" id="sc-detail-metrics"></div>
+        </div>
+        <div id="sc-kline-chart" class="sc-chart-box"></div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-detail-head">
+          <div class="sc-detail-title">
+            <h3>TreeSHAP 概率归因拆解</h3>
+          </div>
+          <div class="sc-detail-metrics" id="sc-shap-summary"></div>
+        </div>
+        <div id="sc-shap-chart" class="sc-chart-box"></div>
+      </article>
+    </section>
+
+    <!-- 样本外科学验证面板 -->
+    <section class="sc-val-grid" aria-label="样本外策略与校准验证">
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>Walk-Forward 样本外 Top 10 累计超额净值</h2>
+            <p class="sc-section-sub" id="sc-eq-sub">
+              严格时间滚动训练（带 6 日防泄露间隔），每 5 交易日等权调仓并扣除双边 0.25% 成本
+            </p>
+          </div>
+        </div>
+        <div id="sc-equity-chart" class="sc-chart-box"></div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>概率校准曲线（Reliability Curve）</h2>
+            <p class="sc-section-sub">
+              检验模型“预测概率”与样本外“实际达标率”是否贴合 45° 理想线
+            </p>
+          </div>
+        </div>
+        <div id="sc-calib-chart" class="sc-chart-box"></div>
+      </article>
+    </section>
+
+    <section class="sc-val-bottom" aria-label="核心因子与分档实证">
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>核心异动因子重要性（Top 12 Gain）</h2>
+            <p class="sc-section-sub">展示模型在区分“真启动”与“一日游诱多”时的实际权重结构</p>
+          </div>
+        </div>
+        <div id="sc-imp-chart" class="sc-chart-box"></div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-section-head">
+          <div>
+            <h2>样本外概率分档实证统计</h2>
+            <p class="sc-section-sub" id="sc-bucket-sub">各预测概率区间在历史样本外的真实表现</p>
+          </div>
+        </div>
+        <div class="sc-mini-table-wrap">
+          <table class="sc-mini-table">
+            <thead>
+              <tr>
+                <th>预测概率区间</th>
+                <th class="num">样本数</th>
+                <th class="num">实际达标率</th>
+                <th class="num">5日均超额</th>
+                <th class="num">5日均最大涨幅</th>
+              </tr>
+            </thead>
+            <tbody id="sc-bucket-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="sc-method-box">
+          <div class="sc-method-item">
+            <h4>防未来函数机制</h4>
+            <p>所有量价 Z-Score 仅用 T 日及以前数据；T+1 一字涨停自动剔除；训练/校准/测试间保留 6 日 Purge Gap。</p>
+          </div>
+          <div class="sc-method-item">
+            <h4>双头风控设计</h4>
+            <p>除预测 5 日超额 ≥+5% 概率外，配套风险头同步评估超额 ≤-5% 下行概率，帮助识别高波彩票陷阱。</p>
+          </div>
+          <div class="sc-method-item">
+            <h4>概率真实含义</h4>
+            <p>经 Platt/保序校准，若全市场异动基准胜率约 21%，模型报 32% 即代表约 1.5 倍相对胜率优势。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="st-foot">
+      <p id="sc-disclaimer"></p>
+    </footer>
+  </div>
+
+  <script src="js/smallcap.js?v=20261231a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

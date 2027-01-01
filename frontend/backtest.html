@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 量化回测</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20270101a" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="bt-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" class="active" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>量化回测 · 小市值异动策略</h1>
+        <p class="st-formula" id="bt-subtitle">
+          2026 年 10 月实测多方案对比 · 逐月滚动样本外 · 小盘风格门控网格 · 真实费率与 T+1 / 涨跌停约束
+        </p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="bt-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <p id="bt-status" class="st-status" hidden></p>
+
+    <!-- 四大核心概览 -->
+    <section class="bt-kpi-grid" aria-label="回测概览">
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>10月实测 · V1 总收益</span>
+          <span class="sc-pill neutral" id="bt-oct-pill">中证1000 —</span>
+        </div>
+        <div class="sc-kpi-val" id="bt-oct-ret">—</div>
+        <div class="sc-kpi-sub" id="bt-oct-sub">—</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>逐月滚动 · V1 月均超额</span>
+          <span class="sc-pill neutral" id="bt-mon-pill">—</span>
+        </div>
+        <div class="sc-kpi-val" id="bt-mon-exc">—</div>
+        <div class="sc-kpi-sub" id="bt-mon-sub">—</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>温度门控网格 · 最优月均超额</span>
+          <span class="sc-pill favorable" id="bt-grid-pill">—</span>
+        </div>
+        <div class="sc-kpi-val accent" id="bt-grid-exc">—</div>
+        <div class="sc-kpi-sub" id="bt-grid-sub">—</div>
+      </article>
+
+      <article class="sc-card">
+        <div class="sc-kpi-label">
+          <span>相对分位门控 · 最优月均超额</span>
+          <span class="sc-pill favorable" id="bt-rel-pill">—</span>
+        </div>
+        <div class="sc-kpi-val accent" id="bt-rel-exc">—</div>
+        <div class="sc-kpi-sub" id="bt-rel-sub">—</div>
+      </article>
+    </section>
+
+    <!-- 10 月实测多方案对比 -->
+    <section class="sc-card" aria-label="10月实测多方案对比">
+      <div class="sc-section-head">
+        <div>
+          <h2>2026 年 10 月实测 · 六套规则对比</h2>
+          <p class="sc-section-sub" id="bt-oct-subtitle">—</p>
+        </div>
+      </div>
+
+      <div class="sc-table-wrap">
+        <table class="sc-table bt-table">
+          <thead>
+            <tr>
+              <th>方案</th>
+              <th class="num">总收益</th>
+              <th class="num">超额</th>
+              <th class="num">最大回撤</th>
+              <th class="num">胜率</th>
+              <th class="num">交易</th>
+              <th class="num">均盈 / 均亏</th>
+              <th class="num">止盈 / 止损 / 到期 / 换股</th>
+            </tr>
+          </thead>
+          <tbody id="bt-variant-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bt-detail-grid">
+        <article class="bt-subcard">
+          <div class="sc-detail-head">
+            <div class="sc-detail-title">
+              <h3 id="bt-equity-title">方案净值曲线</h3>
+              <span class="sc-stock-code" id="bt-equity-code"></span>
+            </div>
+            <div class="sc-detail-metrics" id="bt-equity-metrics"></div>
+          </div>
+          <div id="bt-equity-chart" class="bt-chart-box"></div>
+        </article>
+
+        <article class="bt-subcard">
+          <div class="sc-detail-head">
+            <div class="sc-detail-title">
+              <h3>方案画像</h3>
+            </div>
+          </div>
+          <div class="bt-kv-grid" id="bt-variant-kv"></div>
+          <p class="bt-note">
+            初始资金 10 万元，满仓 3 只等权；信号日收盘打分，次日开盘买入，一字涨停买不到；盘中触价止盈 / 止损，到期或换股平仓；跌停卖不出按持有顺延。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 逐笔交易明细 -->
+    <section class="sc-card" aria-label="逐笔交易明细">
+      <div class="sc-section-head">
+        <div>
+          <h2 id="bt-trade-title">逐笔交易明细</h2>
+          <p class="sc-section-sub" id="bt-trade-sub">—</p>
+        </div>
+      </div>
+      <div class="sc-table-wrap">
+        <table class="sc-table bt-table">
+          <thead>
+            <tr>
+              <th>标的</th>
+              <th>买入日</th>
+              <th>卖出日</th>
+              <th class="num">买入价</th>
+              <th class="num">卖出价</th>
+              <th class="num">股数</th>
+              <th class="num">收益率</th>
+              <th class="num">盈亏(元)</th>
+              <th>平仓原因</th>
+              <th class="num">持有</th>
+              <th class="num">信号概率</th>
+            </tr>
+          </thead>
+          <tbody id="bt-trade-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 逐月滚动样本外 -->
+    <section class="sc-card" aria-label="逐月滚动样本外回测">
+      <div class="sc-section-head">
+        <div>
+          <h2>逐月滚动样本外 · 2026-03 ~ 2026-10</h2>
+          <p class="sc-section-sub" id="bt-monthly-sub">每月仅用该月之前的数据训练 / 校准，模拟窗口为当月 · 严格样本外</p>
+        </div>
+      </div>
+      <div class="bt-two-col">
+        <div id="bt-monthly-chart" class="bt-chart-box"></div>
+        <div class="bt-mini-wrap">
+          <table class="sc-mini-table bt-mini-table">
+            <thead>
+              <tr>
+                <th>月份</th>
+                <th class="num">中证1000</th>
+                <th class="num">V1 收益</th>
+                <th class="num">V1 超额</th>
+                <th class="num bt-hide-xs">V1 回撤</th>
+                <th class="num bt-hide-sm">V2 收益</th>
+                <th class="num">V2 超额</th>
+              </tr>
+            </thead>
+            <tbody id="bt-monthly-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 风格门控检验 -->
+    <section class="sc-card" aria-label="小盘风格门控检验">
+      <div class="sc-section-head">
+        <div>
+          <h2>小盘风格门控 · 参数网格检验</h2>
+          <p class="sc-section-sub" id="bt-gate-sub">15 个月度窗口统一检验 · 每个月只用该月之前的数据训练 · 点击规则行查看逐月明细</p>
+        </div>
+        <div class="sc-controls">
+          <div class="sc-seg" id="bt-gate-seg" role="group" aria-label="门控类型">
+            <button type="button" class="active" data-tab="grid">绝对温度门控</button>
+            <button type="button" data-tab="relative">相对分位门控</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-table-wrap">
+        <table class="sc-table bt-table">
+          <thead>
+            <tr>
+              <th>门控 × 出场规则</th>
+              <th class="num">月均收益</th>
+              <th class="num">月均超额</th>
+              <th class="num">月均回撤</th>
+              <th class="num">最差单月</th>
+              <th class="num">正超额月</th>
+              <th class="num">交易数</th>
+              <th class="num">拦截日</th>
+            </tr>
+          </thead>
+          <tbody id="bt-gate-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bt-gate-detail">
+        <div class="sc-detail-head">
+          <div class="sc-detail-title">
+            <h3 id="bt-gate-title">逐月明细</h3>
+            <span class="sc-stock-code" id="bt-gate-code"></span>
+          </div>
+          <div class="sc-detail-metrics" id="bt-gate-metrics"></div>
+        </div>
+        <div id="bt-gate-chart" class="bt-chart-box bt-chart-compact"></div>
+      </div>
+    </section>
+
+    <!-- 跨市场均线择时 -->
+    <section class="sc-card" aria-label="跨市场均线择时回测">
+      <div class="sc-section-head">
+        <div>
+          <h2>跨市场均线择时 · 买入持有 vs MA60 vs MA200</h2>
+          <p class="sc-section-sub" id="bt-cross-sub">—</p>
+        </div>
+      </div>
+      <div class="bt-two-col bt-cross-layout">
+        <div class="bt-mini-wrap">
+          <table class="sc-mini-table bt-mini-table">
+            <thead>
+              <tr>
+                <th>标的 / 策略</th>
+                <th class="num">累计收益</th>
+                <th class="num bt-hide-xs">年化</th>
+                <th class="num">最大回撤</th>
+                <th class="num">夏普</th>
+                <th class="num bt-hide-sm">卡玛</th>
+                <th class="num bt-hide-sm">持仓占比</th>
+              </tr>
+            </thead>
+            <tbody id="bt-cross-tbody"></tbody>
+          </table>
+        </div>
+        <div id="bt-cross-chart" class="bt-chart-box"></div>
+      </div>
+    </section>
+
+    <section class="sc-method-box" aria-label="回测口径说明">
+      <div class="sc-method-item">
+        <h4>费用与成交约束</h4>
+        <p>佣金 0.025%（最低 5 元）+ 卖出印花税 0.05% + 过户费 0.001% 双边 + 滑点 0.05% 双边；次日开盘成交，一字涨停买不到、跌停卖不出，严格遵守 T+1。</p>
+      </div>
+      <div class="sc-method-item">
+        <h4>防未来函数</h4>
+        <p>10 月实测仅用 2026-09-23 及以前样本训练，10 月信号全部为样本外预测；逐月滚动与门控检验每个月只用该月之前的数据训练 / 校准。</p>
+      </div>
+      <div class="sc-method-item">
+        <h4>结果解读提醒</h4>
+        <p>10 月实测为单月窗口、交易样本少；门控网格为多规则事后比较，存在过拟合风险，应结合逐月分布与回撤综合判断，而非只看最优行。</p>
+      </div>
+    </section>
+
+    <footer class="st-foot">
+      <p id="bt-disclaimer">回测基于历史与模拟数据，不构成投资建议；费用、成交与样本外口径见上方说明。</p>
+    </footer>
+  </div>
+
+  <script src="js/backtest.js?v=20270101a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

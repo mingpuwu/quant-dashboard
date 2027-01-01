@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 持仓</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+</head>
+<body>
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" class="active" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>持仓总览</h1>
+        <p class="st-formula">资产配置与持仓明细 <span class="code">DEMO</span> · 数据保存在本地，可直接编辑</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="pf-asof">—</b></span>
+          <span id="pf-note">可编辑 demo</span>
+        </div>
+        <div class="st-head-actions">
+          <button type="button" id="pf-save-btn" class="sync-btn">保存持仓</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="pf-cards" aria-label="资产摘要">
+      <article class="pf-card pf-card-edit">
+        <div class="label">总资产</div>
+        <input id="pf-total-assets" class="pf-input value" type="number" step="0.01" />
+      </article>
+      <article class="pf-card">
+        <div class="label">持仓市值</div>
+        <div id="pf-market-value" class="value">—</div>
+      </article>
+      <article class="pf-card pf-card-edit">
+        <div class="label">现金</div>
+        <input id="pf-cash" class="pf-input value" type="number" step="0.01" />
+      </article>
+      <article class="pf-card">
+        <div class="label">总盈亏</div>
+        <div id="pf-total-pnl" class="value">—</div>
+      </article>
+      <article class="pf-card">
+        <div class="label">总收益率</div>
+        <div id="pf-total-return" class="value">—</div>
+      </article>
+      <article class="pf-card pf-card-edit">
+        <div class="label">当日盈亏</div>
+        <input id="pf-day-pnl" class="pf-input value" type="number" step="0.01" />
+      </article>
+    </section>
+
+    <div class="pf-body">
+      <section class="panel panel-pf-pie">
+        <div class="panel-title">持仓占比</div>
+        <p class="panel-note">持仓标的 + 现金占比 · demo 未做汇率统一</p>
+        <div id="pf-pie-chart" class="pf-pie-chart" role="img" aria-label="持仓市值占比饼图"></div>
+        <p id="pf-pie-status" class="status" hidden></p>
+      </section>
+
+      <section class="panel panel-portfolio">
+        <div class="panel-head">
+          <div class="panel-title">持仓标的</div>
+          <button type="button" id="pf-add-btn" class="pf-add-btn">+ 增加持仓</button>
+        </div>
+        <p class="panel-note">可直接改字段；点「减少」删除一行 · 保存写入本地 JSON</p>
+        <div class="pf-table-wrap">
+          <table class="pf-table pf-table-edit">
+            <thead>
+              <tr>
+                <th>标的</th>
+                <th>代码</th>
+                <th>渠道</th>
+                <th class="num">数量</th>
+                <th class="num">成本</th>
+                <th class="num">现价</th>
+                <th class="num">市值</th>
+                <th class="num">盈亏</th>
+                <th class="num">收益率</th>
+                <th>币种</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="pf-tbody"></tbody>
+          </table>
+        </div>
+        <p id="pf-status" class="status" hidden></p>
+      </section>
+    </div>
+  </div>
+
+  <script id="pf-inline-data" type="application/json">
+{
+  "asof": "2026-08-13",
+  "note": "可编辑演示数据",
+  "summary": {
+    "total_assets": 1286500,
+    "cash": 286500,
+    "total_market_value": 1000000,
+    "total_pnl": 86500,
+    "total_return_pct": 7.21,
+    "day_pnl": 4200
+  },
+  "positions": [
+    {"name": "贵州茅台", "code": "SH.600519", "channel": "富途", "qty": 100, "cost": 1680, "price": 1725.5, "currency": "CNY"},
+    {"name": "宁德时代", "code": "SZ.300750", "channel": "其他券商", "qty": 200, "cost": 198, "price": 212.3, "currency": "CNY"},
+    {"name": "腾讯控股", "code": "HK.00700", "channel": "富途", "qty": 400, "cost": 380, "price": 412.6, "currency": "HKD"},
+    {"name": "英伟达", "code": "US.NVDA", "channel": "美股券商", "qty": 50, "cost": 118, "price": 132.4, "currency": "USD"},
+    {"name": "沪深300ETF", "code": "SH.510300", "channel": "银行渠道", "qty": 20000, "cost": 4.12, "price": 4.28, "currency": "CNY"},
+    {"name": "科创50ETF", "code": "SH.588000", "channel": "富途", "qty": 8000, "cost": 1.05, "price": 1.12, "currency": "CNY"}
+  ]
+}
+  </script>
+  <script src="js/portfolio.js?v=20261221a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

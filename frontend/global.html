@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 全球主要指数</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body>
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" class="active" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>全球主要指数</h1>
+        <p class="st-formula">纳斯达克综合 · 恒生指数 · 沪深300 同图真实点位对比</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="gi-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <div class="gi-toolbar gi-page-toolbar">
+      <div id="gi-range-tabs" class="flow-tabs" role="tablist" aria-label="时间区间">
+        <button type="button" data-range="3m">近3月</button>
+        <button type="button" data-range="6m">近6月</button>
+        <button type="button" data-range="ytd" class="active">今年以来</button>
+        <button type="button" data-range="1y">近1年</button>
+        <button type="button" data-range="3y">近3年</button>
+        <button type="button" data-range="all">全部</button>
+      </div>
+      <button type="button" id="gi-select-all" class="sync-btn gi-btn-ghost">全选三个</button>
+    </div>
+
+    <section class="gi-cards" id="gi-cards" aria-label="点击卡片切换显示或单独查看">
+      <div class="gi-card active" data-key="IXIC" role="button" tabindex="0" aria-pressed="true">
+        <div class="gi-card-head">
+          <span class="gi-card-title">
+            <i class="gi-swatch" style="background:#2b6cb0"></i>
+            <span class="gi-card-name">纳斯达克综合</span>
+            <span class="code">US.IXIC</span>
+          </span>
+          <button type="button" class="gi-only-btn" data-only="IXIC">仅看</button>
+        </div>
+        <div class="gi-card-main">
+          <strong class="gi-close" data-field="close">—</strong>
+          <span class="gi-chg" data-field="chg">—</span>
+        </div>
+        <div class="gi-card-sub">
+          <span data-field="win">窗累计 —</span>
+          <span data-field="asof">截至 —</span>
+        </div>
+      </div>
+
+      <div class="gi-card active" data-key="HSI" role="button" tabindex="0" aria-pressed="true">
+        <div class="gi-card-head">
+          <span class="gi-card-title">
+            <i class="gi-swatch" style="background:#d97706"></i>
+            <span class="gi-card-name">恒生指数</span>
+            <span class="code">HK.HSI</span>
+          </span>
+          <button type="button" class="gi-only-btn" data-only="HSI">仅看</button>
+        </div>
+        <div class="gi-card-main">
+          <strong class="gi-close" data-field="close">—</strong>
+          <span class="gi-chg" data-field="chg">—</span>
+        </div>
+        <div class="gi-card-sub">
+          <span data-field="win">窗累计 —</span>
+          <span data-field="asof">截至 —</span>
+        </div>
+      </div>
+
+      <div class="gi-card active" data-key="HS300" role="button" tabindex="0" aria-pressed="true">
+        <div class="gi-card-head">
+          <span class="gi-card-title">
+            <i class="gi-swatch" style="background:#c4475d"></i>
+            <span class="gi-card-name">沪深300</span>
+            <span class="code">SH.000300</span>
+          </span>
+          <button type="button" class="gi-only-btn" data-only="HS300">仅看</button>
+        </div>
+        <div class="gi-card-main">
+          <strong class="gi-close" data-field="close">—</strong>
+          <span class="gi-chg" data-field="chg">—</span>
+        </div>
+        <div class="gi-card-sub">
+          <span data-field="win">窗累计 —</span>
+          <span data-field="asof">截至 —</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="panel gi-main-panel">
+      <div class="panel-head">
+          <div class="panel-title" id="gi-chart-title">三指数同图 · 真实点位</div>
+          <div class="gi-panel-meta" id="gi-chart-hint">点击上方卡片可自由勾选 1–3 个指数；多指数时各轴显示真实点位</div>
+      </div>
+      <div id="gi-main-chart" class="gi-main-chart"></div>
+      <p id="gi-status" class="status" hidden></p>
+    </main>
+
+    <footer class="st-foot">
+      <p>口径：同时显示 2–3 个指数时，纵坐标为<strong>各指数真实点位</strong>（每只指数独立一条同色 Y 轴，避免量级差压扁）；叠加<strong>同色收盘实线</strong>（跨休市日连续）与半透明蜡烛。蓝=纳指、橙=恒指、红=沪深300。卡片上的「窗累计」仍是相对当前时间窗起点的涨跌幅，仅作摘要。仅显示 1 个指数时，自动切换为单轴真实点位、红涨绿跌、叠加 MA5/MA20/MA60 与成交量副图。</p>
+      <p>数据源：腾讯行情接口（<code>us.IXIC</code> / <code>hkHSI</code> / <code>sh000300</code>），三地休市日自动对齐留空。本页为行情可视化，不构成投资建议。</p>
+    </footer>
+  </div>
+
+  <script src="js/global_indices.js?v=20261207b"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

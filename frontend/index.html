@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 市场概览</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body>
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" class="active" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>市场概览</h1>
+        <p class="st-formula">中证1000 <span class="code">SH.000852</span> · 日 K 与风格资金（ETF 代理）· 资金为各代理 ETF 非成分加总</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <main class="panel panel-kline">
+      <div class="panel-head">
+        <div class="panel-title">中证1000 · 日 K + 沪深300 / 中证500 收盘线</div>
+        <div class="kline-meta">
+          <span>最新收盘 <b id="last-close">—</b></span>
+          <span>涨跌幅 <b id="chg">—</b></span>
+          <span>区间高低 <b id="range">—</b></span>
+        </div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <p id="status" class="status" hidden></p>
+    </main>
+
+    <div class="flow-section">
+      <div class="flow-shared-head">
+        <div class="panel-title">风格资金（ETF 代理）</div>
+        <div id="flow-shared-tabs" class="flow-tabs" role="tablist" aria-label="风格资金统计窗口">
+          <button type="button" data-key="1d">近一日</button>
+          <button type="button" data-key="5d">近5日</button>
+          <button type="button" data-key="1m" class="active">近一月</button>
+          <button type="button" data-key="6m">近半年</button>
+        </div>
+      </div>
+
+      <section class="panel panel-flow">
+        <div class="panel-head">
+          <div class="panel-title" id="flow-title">全口径净流入</div>
+        </div>
+        <p id="flow-highlight" class="flow-highlight">—</p>
+        <p class="panel-note">代理：510300 / 510500 / 512100 / 159902 / 588000 · 全口径净流入合计 · 非成分加总</p>
+        <div id="flow-chart" class="flow-chart"></div>
+        <p id="flow-status" class="status" hidden></p>
+      </section>
+
+      <div class="flow-row">
+        <section class="panel panel-flow panel-flow-compact">
+          <div class="panel-head">
+            <div class="panel-title" id="flow-main-title">主力净流入</div>
+          </div>
+          <p id="flow-main-highlight" class="flow-highlight">—</p>
+          <p class="panel-note">主力 · 非成分加总</p>
+          <div id="flow-main-chart" class="flow-chart"></div>
+          <p id="flow-main-status" class="status" hidden></p>
+        </section>
+
+        <section class="panel panel-flow panel-flow-compact">
+          <div class="panel-head">
+            <div class="panel-title" id="flow-mid-title">中单净流入</div>
+          </div>
+          <p id="flow-mid-highlight" class="flow-highlight">—</p>
+          <p class="panel-note">中单 · 非成分加总</p>
+          <div id="flow-mid-chart" class="flow-chart"></div>
+          <p id="flow-mid-status" class="status" hidden></p>
+        </section>
+
+        <section class="panel panel-flow panel-flow-compact">
+          <div class="panel-head">
+            <div class="panel-title" id="flow-sml-title">小单净流入</div>
+          </div>
+          <p id="flow-sml-highlight" class="flow-highlight">—</p>
+          <p class="panel-note">小单 · 非成分加总</p>
+          <div id="flow-sml-chart" class="flow-chart"></div>
+          <p id="flow-sml-status" class="status" hidden></p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="js/kline.js?v=20261207a"></script>
+  <script src="js/style_flow.js?v=20261207a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>市场情绪温度计</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261231b" />
+</head>
+<body class="sentiment-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" class="active" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>市场情绪温度计 · 多指数面板</h1>
+        <p class="st-formula">v0.2 · A股七大宽基含两融杠杆；恒生指数与恒生科技无两融，趋势和量能按 4:3 归一。分位自 2016 或该指数数据起点起算</p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="st-asof">—</b></span>
+          <span class="st-lag">（两融 T+1）</span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <main id="st-list" class="st-list" aria-live="polite"></main>
+    <p id="st-status" class="st-status" hidden></p>
+
+    <footer class="st-foot">
+      <p>口径：趋势 = 60 日涨跌幅的历史分位，量能 = 20 日平均成交额的历史分位，杠杆 = 60 日两融余额涨跌幅的历史分位。读数按 40% / 30% / 30% 合成。分位只使用该指数窗口起点至当日的数据。杠杆全市场共用一条两融序列，没有分指数两融；余额用早于指数交易日的最新值，再取 60 个交易日的变化。</p>
+      <p>中证A500 数据自 2024-09-23 发布起（短窗），该读数只列示、不构成参考。科创50 与恒生科技分位窗自 2021-01 起。恒生指数与其余 A 股宽基分位窗自 2016-01 起。指标本身会多用一段更早的价格来计算 60 日涨跌幅。</p>
+      <p>恒生指数、恒生科技没有 A 股两融序列，杠杆不计入。这两行的读数只用趋势和量能，权重仍是 4:3，再除以 0.7，使结果仍落在 0–100。</p>
+      <p>刻度：0–20 冰点，20–40 恐慌边缘，40–60 中性，60–80 偏热，80–100 狂热。55 与 75 是参照刻度。本面板是历史统计描述，不构成投资建议；历史分布不预言未来。</p>
+    </footer>
+  </div>
+  <script src="js/sentiment.js?v=20261101c"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>

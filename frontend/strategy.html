@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · 策略回测</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20270101b" />
+  <script src="js/echarts.min.js"></script>
+</head>
+<body class="bt-page stg-page">
+  <aside class="st-sidebar">
+    <a class="st-brand" href="index.html" aria-label="数据看板首页">
+      <span class="st-brand-mark">D</span>
+      <span><strong>数据看板</strong><small>Quant Dashboard</small></span>
+    </a>
+    <nav class="st-nav" aria-label="页面切换">
+      <a href="index.html" data-icon="market">市场</a>
+      <a href="sentiment.html" data-icon="sentiment">情绪</a>
+      <a href="national.html" data-icon="national">国家队</a>
+      <a href="global.html" data-icon="global">全球指数</a>
+      <a href="bubble.html" data-icon="bubble">泡沫</a>
+      <a href="macro.html" data-icon="macro">利率通胀</a>
+      <a href="smallcap.html" data-icon="smallcap">小盘异动</a>
+      <a href="factor.html" data-icon="factor">因子体检</a>
+      <a href="backtest.html" data-icon="backtest">量化回测</a>
+      <a href="strategy.html" class="active" data-icon="strategy">策略回测</a>
+      <a href="portfolio.html" data-icon="portfolio">持仓</a>
+    </nav>
+    <div class="st-sidebar-foot">本地数据</div>
+  </aside>
+
+  <div class="st-screen">
+    <header class="st-head">
+      <div>
+        <h1>策略回测 · 聚宽风格</h1>
+        <p class="st-formula" id="stg-subtitle">
+          在线编写 Python 策略 · 本地日线数据回测 · 收盘产生委托次日开盘撮合 · 真实费率与 T+1
+        </p>
+      </div>
+      <div class="st-head-side">
+        <div class="st-head-meta">
+          <span>数据截至 <b id="stg-asof">—</b></span>
+        </div>
+        <div class="st-head-actions"></div>
+      </div>
+    </header>
+
+    <p id="stg-status" class="st-status" hidden></p>
+
+    <!-- 回测设置 -->
+    <section class="sc-card stg-bar-card" aria-label="回测设置">
+      <div class="stg-bar">
+        <label class="stg-field">
+          <span>策略模板</span>
+          <select id="stg-template"></select>
+        </label>
+        <label class="stg-field">
+          <span>开始日期</span>
+          <input type="date" id="stg-start" />
+        </label>
+        <label class="stg-field">
+          <span>结束日期</span>
+          <input type="date" id="stg-end" />
+        </label>
+        <label class="stg-field stg-field-sm">
+          <span>初始资金(元)</span>
+          <input type="number" id="stg-capital" min="1000" step="10000" value="100000" />
+        </label>
+        <label class="stg-field">
+          <span>基准</span>
+          <select id="stg-benchmark"></select>
+        </label>
+        <label class="stg-field">
+          <span>历史运行</span>
+          <select id="stg-history"><option value="">暂无历史</option></select>
+        </label>
+        <button type="button" id="stg-run" class="stg-run-btn">运行回测</button>
+      </div>
+      <p class="stg-bar-note" id="stg-data-note">正在读取本地数据概况…</p>
+    </section>
+
+    <div class="stg-workspace">
+      <!-- 代码编辑 -->
+      <section class="sc-card stg-editor-card" aria-label="策略代码">
+        <div class="sc-section-head">
+          <div>
+            <h2>策略代码 <span class="stg-file-tag">strategy.py</span></h2>
+            <p class="sc-section-sub">支持 initialize / before_trading_start / handle_data / after_trading_end</p>
+          </div>
+          <div class="sc-controls">
+            <button type="button" id="stg-reset" class="stg-ghost-btn">恢复模板</button>
+          </div>
+        </div>
+        <div class="stg-editor">
+          <div class="stg-gutter" id="stg-gutter" aria-hidden="true"></div>
+          <textarea id="stg-code" class="stg-code" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="策略代码编辑器"></textarea>
+        </div>
+        <details class="stg-api-help">
+          <summary>API 速查与撮合规则</summary>
+          <div class="stg-api-body">
+            <div>
+              <h4>回调</h4>
+              <p><code>initialize(context)</code> 初始化；<code>handle_data(context, data)</code> 每交易日收盘后调用，<code>data[代码]</code> 取当日日线；可选 <code>before_trading_start</code> / <code>after_trading_end</code>。</p>
+              <h4>下单（次日开盘成交）</h4>
+              <p><code>order(代码, 股数)</code>　<code>order_value(代码, 金额)</code>　<code>order_target(代码, 目标股数)</code>　<code>order_target_value</code>　<code>order_target_percent(代码, 目标仓位比例)</code>，正数买、负数卖。</p>
+            </div>
+            <div>
+              <h4>数据</h4>
+              <p><code>attribute_history(代码, count, fields=('open','close','high','low','volume'))</code> 单标的 DataFrame；<code>get_history(count, '1d', 'close', 代码列表)</code> 多标的；<code>get_price</code>、<code>get_all_securities()</code>。</p>
+              <h4>对象与代码格式</h4>
+              <p><code>context.portfolio.cash / positions / total_value</code>，<code>context.current_dt</code>，<code>g</code> 全局变量，<code>log.info()</code> 写日志，<code>print()</code> 也会进日志。代码支持 <code>600399.XSHG</code>、<code>SH.600399</code>、<code>sh600399</code>；指数基准用 <code>000852.XSHG</code> 等。</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 结果区 -->
+      <div class="stg-result-col">
+        <div id="stg-error" class="stg-error" hidden>
+          <strong id="stg-error-msg">策略执行失败</strong>
+          <pre id="stg-error-trace"></pre>
+        </div>
+
+        <section class="stg-kpi-grid" aria-label="回测指标">
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>总收益</span><span class="sc-pill neutral" id="stg-kpi-ret-pill">基准 —</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-ret">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-ret-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>年化收益</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-annual">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-annual-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>超额收益</span><span class="sc-pill neutral" id="stg-kpi-excess-pill">—</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-excess">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-excess-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>最大回撤</span></div>
+            <div class="sc-kpi-val down" id="stg-kpi-mdd">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-mdd-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>夏普比率</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-sharpe">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-sharpe-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>胜率</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-win">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-win-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>成交笔数</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-trades">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-trades-sub">—</div>
+          </article>
+          <article class="sc-card stg-kpi">
+            <div class="sc-kpi-label"><span>期末权益</span></div>
+            <div class="sc-kpi-val" id="stg-kpi-final">—</div>
+            <div class="sc-kpi-sub" id="stg-kpi-final-sub">—</div>
+          </article>
+        </section>
+
+        <section class="sc-card" aria-label="净值与回撤">
+          <div class="sc-section-head">
+            <div>
+              <h2>净值曲线与回撤</h2>
+              <p class="sc-section-sub" id="stg-equity-sub">尚未运行回测</p>
+            </div>
+          </div>
+          <div id="stg-equity-chart" class="bt-chart-box"></div>
+          <div id="stg-dd-chart" class="bt-chart-box stg-dd-chart"></div>
+        </section>
+
+        <section class="sc-card" aria-label="回测明细">
+          <div class="sc-section-head">
+            <div>
+              <h2>回测明细</h2>
+              <p class="sc-section-sub" id="stg-detail-sub">成交记录、期末持仓与运行日志</p>
+            </div>
+            <div class="sc-controls">
+              <div class="sc-seg" id="stg-tabs" role="group" aria-label="明细切换">
+                <button type="button" class="active" data-tab="trades">交易明细 <i id="stg-tab-trades-n">0</i></button>
+                <button type="button" data-tab="holdings">期末持仓 <i id="stg-tab-holdings-n">0</i></button>
+                <button type="button" data-tab="logs">运行日志 <i id="stg-tab-logs-n">0</i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="stg-panel-trades">
+            <div class="sc-table-wrap">
+              <table class="sc-table bt-table">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>标的</th>
+                    <th>方向</th>
+                    <th class="num">成交价</th>
+                    <th class="num">数量</th>
+                    <th class="num">成交额</th>
+                    <th class="num">费用</th>
+                    <th class="num">盈亏(元)</th>
+                    <th class="num">收益率</th>
+                  </tr>
+                </thead>
+                <tbody id="stg-trades-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="stg-panel-holdings" hidden>
+            <div class="sc-table-wrap">
+              <table class="sc-table bt-table">
+                <thead>
+                  <tr>
+                    <th>标的</th>
+                    <th class="num">持仓数量</th>
+                    <th class="num">成本价</th>
+                    <th class="num">现价</th>
+                    <th class="num">市值</th>
+                    <th class="num">浮动盈亏</th>
+                  </tr>
+                </thead>
+                <tbody id="stg-holdings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="stg-panel-logs" hidden>
+            <pre id="stg-logs" class="stg-logs"></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="sc-method-box" aria-label="回测口径说明">
+      <div class="sc-method-item">
+        <h4>数据范围</h4>
+        <p>本地股票池为 492 只小盘股日线（约 2024-09 至今），外加中证1000 / 沪深300 / 中证500 / 恒生 / 纳指 5 个指数作基准；指数不可直接交易，仅个股可下单。</p>
+      </div>
+      <div class="sc-method-item">
+        <h4>撮合与费用</h4>
+        <p>handle_data 收盘后调用，当日委托在次日开盘价成交（滑点 0.05% 双向）；佣金 0.025%（最低 5 元）+ 卖出印花税 0.05% + 过户费 0.001% 双向；100 股整数倍、T+1、一字涨跌停不成交、停牌顺延。</p>
+      </div>
+      <div class="sc-method-item">
+        <h4>简化与提醒</h4>
+        <p>未处理分红送转与复权、新股与退市、涨跌停按 10% 近似（创业板 / 科创板 20% 未区分）；策略代码在本机 Python 子进程直接运行，请只运行自己信任的代码；回测结果不构成投资建议。</p>
+      </div>
+    </section>
+
+    <footer class="st-foot">
+      <p>策略回测为本地简化版聚宽引擎，结果依赖本地行情缓存与上述口径，仅供研究参考，不构成投资建议。</p>
+    </footer>
+  </div>
+
+  <script src="js/strategy.js?v=20270101a"></script>
+  <script src="js/mobile.js?v=20261231a"></script>
+  <script src="js/sync.js?v=20261221a"></script>
+</body>
+</html>
