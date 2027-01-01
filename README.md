@@ -1,6 +1,6 @@
 # 数据看板 · 本地量化监控大屏
 
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
 
 一个运行在自己电脑上的股票数据看板。打开浏览器，就能看到行情、市场情绪、国家队持仓、宏观数据、小盘异动、因子体检、策略回测等内容，还可以在网页里直接写 Python 策略做回测。
 
@@ -261,8 +261,7 @@ A：不行。页面需要访问本地接口，请先启动 `python backend/app.p
 │  ├─ css/dashboard.css      统一看板样式
 │  └─ js/*.js                页面逻辑、ECharts 图表、移动端适配
 ├─ docs/screenshots/         README 界面截图
-├─ README.md                 中文说明
-├─ README.en.md              英文说明
+├─ README.md / README.*.md   多语言说明文档
 └─ start.bat                 Windows 一键启动
 ```
 

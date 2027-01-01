@@ -1,6 +1,6 @@
 # Quant Dashboard · Local Market Monitoring Board
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) | **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Italiano](README.it.md)
 
 A stock market dashboard that runs on your own computer. Open it in a browser to view market data, sentiment, national team holdings, macro indicators, small-cap anomalies, factor checkups, backtest results, and even write Python strategies for backtesting right in the page.
 
